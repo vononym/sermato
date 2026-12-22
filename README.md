@@ -14,6 +14,7 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 - **Eigenes Gesicht:** Jedes Konto hat ein Konto-Design, siehe `docs/konto-design.md`.
 - **Zusammenarbeit:** Mehrere Bereiche arbeiten an derselben Anfrage.
 - **Nachvollziehbar:** Ein lückenloser Audittrail ermöglicht Process Mining, siehe `docs/audittrail.md`.
+- **Passende Formulare:** Je nach Service erscheinen Zusatzfelder im Ticket, siehe `docs/formulare.md`.
 - **Kosten verstehen:** Service Owner ermitteln, was ihre Services kosten, siehe `docs/servicekosten.md`.
 - **Hosting in Deutschland.**
 - **Design:** ausschließlich Google Material 3 mit M3 Expressive, siehe `CLAUDE.md`.

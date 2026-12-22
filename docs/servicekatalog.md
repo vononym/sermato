@@ -22,6 +22,10 @@ Ein Service hat beliebig viele Bereitstellungen und Serviceangebote. Ein SLA geh
 - Der Globale Admin legt Kategorien an, benennt sie um und löscht leere. Den Service ordnen Experten zu.
 - „Servicekategorie“ ist nicht „Ticketart“ (Serviceanfrage, Störung).
 
+## Anfragevorlagen
+
+Jeder Service hat mindestens eine Anfragevorlage. Sie legt fest, was angefragt wird und welches Formular im Ticket erscheint, siehe `formulare.md`. Den Ablauf der Schritte übernimmt sie vom Service.
+
 ## Regeln
 
 1. Konsumenten sehen nie den Service selbst, nur Bereitstellungen mit aktivem SLA für ihre Gruppe.

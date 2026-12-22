@@ -34,6 +34,12 @@
 - Das Portal muss ohne KI funktionieren. Vor dem Absenden bestätigt immer ein Mensch.
 - Keine internen Begriffe (SLA, Bereitstellung, Umlage) in Texten für Mitarbeitende, Namen von SLAs ausgenommen.
 
+## Formulare
+
+- Regeln stehen in `docs/formulare.md`, die Logik nur in `prototyp/formular-logik.js`.
+- Tickets speichern einen festen Stand des Formulars. Änderungen am Formular ändern nie alte Tickets.
+- Werte vertraulicher Felder nie in den Audittrail und nie an die KI geben.
+
 ## Servicekosten
 
 - Regeln, Rechte und Datenmodell stehen in `docs/servicekosten.md`. Gerechnet wird nur in `prototyp/kosten-rechnen.js`, Texte stehen in `prototyp/kosten-texte.js`.

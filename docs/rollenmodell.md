@@ -4,6 +4,7 @@ Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Se
 
 - **Mitarbeiter:** alle im Unternehmen
   - **Experte:** wer an mindestens einer Serviceerbringung beteiligt ist
+    - **Konto-Designer:** Unterrolle, gestaltet Formulare, Anfragevorlagen und Konto-Design des eigenen Kontos, siehe `formulare.md`
     - **Service Owner:** Unterrolle, führt die Kostenmodelle der eigenen Services, siehe `servicekosten.md`
   - **Admin**
     - **Kontoadmin:** verwaltet das eigene Konto
@@ -18,7 +19,8 @@ Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Se
 | Services, Bereitstellungen, Angebote, SLAs, Servicerollen besetzen | nein | alle | eigenes Konto | alle |
 | Prozesse und Audittrail | nein | nein | Tickets mit Beteiligung des eigenen Kontos | alle |
 | Personen, Teams, Zugriffsrollen | nein | nein | eigenes Konto | alle |
-| Konto-Design | nein | nein | eigenes Konto | alle und Unternehmen |
+| Formulare, Anfragevorlagen | nein | nur Konto-Designer, eigenes Konto | eigenes Konto | alle |
+| Konto-Design | nein | nur Konto-Designer, eigenes Konto | eigenes Konto | alle und Unternehmen |
 | Kostensätze | nein | nein | eigenes Konto | alle |
 | Konten, Servicekategorien, Liste der Servicerollen | nein | nein | nein | ja |
 | Globale Admins ernennen | nein | nein | nein | ja |
@@ -27,7 +29,7 @@ Rechte addieren sich: Ein Kontoadmin, der auch Experte ist, darf beides.
 
 ## Regeln
 
-1. **Experte wird man automatisch**, nicht durch Zuweisung: über ein Team, das bei einem Service Support oder First Level ist, oder über eine persönliche Servicerolle. Entfällt die letzte Beteiligung, entfällt die Rolle.
+1. **Experte wird man automatisch**, nicht durch Zuweisung (Ausnahme: Konto-Designer ernennt der Admin): über ein Team, das bei einem Service Support oder First Level ist, oder über eine persönliche Servicerolle. Entfällt die letzte Beteiligung, entfällt die Rolle.
 2. Ein Kontoadmin gehört immer zu einem Konto.
 3. Mindestens ein Globaler Admin muss bleiben.
 4. Jede Änderung an Rechten steht im Audittrail.

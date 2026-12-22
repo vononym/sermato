@@ -1,6 +1,6 @@
 # Konto-Design
 
-Zu finden unter Verwaltung › Konto-Design. Der Globale Admin pflegt das Unternehmen und alle Konten, der Kontoadmin nur das eigene Konto.
+Zu finden unter Verwaltung › Konto-Design. Der Globale Admin pflegt das Unternehmen und alle Konten, Kontoadmin und Konto-Designer nur das eigene Konto.
 
 | Feld | Bedeutung |
 | --- | --- |
