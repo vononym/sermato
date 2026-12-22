@@ -52,3 +52,7 @@ Auswertungen zeigen Bereiche, keine einzelnen Personen. Vor dem Echtbetrieb zu k
 ## Stand im Prototyp
 
 Das Dashboard rechnet mit einer erzeugten Beispielhistorie und den Eingaben im Prototyp. Noch nicht enthalten: Speicherung auf einem Server, Prüfsummenkette, echte Rechteprüfung, Protokollierung von Einsicht und Export.
+
+## Weitere Ereignisse
+
+Learning Nuggets, Wissenslücken, Pulse, Anhänge, Produkte, Stammdaten, Zuordnung von Personen zu Organisationen, Problems und Changes, Resilience (`rz…`), Change-Kalender (`kf…`, `kz…`, `kaus…`). Ereignisse aus Resilience sieht im Audittrail nur, wer dort eine Rolle hat. `kfende` trägt in `kd` die Zahlen für FlowIQ: geplante und tatsächliche Dauer, Unterbrechung, Ergebnis, parallele Changes, Sperrzeit, Genehmigung.

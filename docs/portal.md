@@ -36,3 +36,10 @@ Favoriten sind persönliche Einstellungen und stehen nicht im Audittrail.
 
 - Jedes Support-Konto hat einen eigenen Portalbereich, auf Wunsch mit eigenem Design, siehe `konten.md`. Findet die Suche dort nichts, geht es mit einem Klick in allen Bereichen weiter.
 - Anleitungen sind produktive Knowledge-Artikel, siehe `wissen.md`. Hilft eine nicht, steht das in der Meldung.
+
+## Dazugekommen
+
+- **Pulse** unter dem Startbereich, siehe `pulse.md`
+- **Geplante Wartungen**: nur veröffentlichte Angaben zu Services, die die Person nutzt, siehe `change-kalender.md`
+- **Wissen** und Learning Nuggets, siehe `lernen.md`
+- Informationsanfrage, Beschwerde und Lob, siehe `kontaktkarte.md`

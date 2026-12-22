@@ -25,3 +25,10 @@ Automatisch geprüft mit axe-core über alle Bereiche, hell und dunkel: kein bek
 - Prüfung mit Screenreadern (NVDA, JAWS, VoiceOver), Sprachsteuerung und 400 % Zoom durch Menschen, auch durch Betroffene
 - Erklärung zur Barrierefreiheit, Dokumentation und Support nach EN 301 549 Kapitel 12
 - Unabhängiger Prüfbericht vor dem ersten Kundeneinsatz
+
+## Kalender und Grafiken
+
+- Ereignisse tragen Symbol, Muster und Text, nie nur Farbe. Für Screenreader stehen Art, Zeit und Stand im Eintrag.
+- Alles, was sich ziehen lässt, geht auch über „Verschieben“.
+- Auf schmalen Bildschirmen startet der Kalender als Agenda. Stundenraster und Zeitachse lassen sich mit der Tastatur scrollen.
+- Abhängigkeitsgrafiken stehen zusätzlich als Text auf der Seite.

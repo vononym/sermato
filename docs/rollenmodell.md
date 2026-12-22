@@ -44,3 +44,8 @@ Vertretungen, auch für Kontoadmin und Konto-Designer, stehen in `fokus.md`.
 - Experten auf eigene Services oder eigenes Konto begrenzen. Zurzeit darf jeder Experte alle Services ändern und über Servicerollen weitere Personen zu Experten machen.
 - Sensible Tickets, z. B. aus dem Personalbereich, nur für beteiligte Bereiche sichtbar machen
 - Vertretungen und Anmeldung über das Firmenkonto (Single Sign-on)
+
+## Zusätzliche Rechte in Modulen
+
+- **Resilience** hat eigene Rollen. Ohne sie sieht niemand Inhalte, auch kein Globaler Admin, siehe `resilience.md`.
+- **Change-Kalender** hat zwölf einzeln einstellbare Rechte, siehe `change-kalender.md`.

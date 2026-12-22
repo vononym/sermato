@@ -48,3 +48,9 @@ Außer beim Kostenmodell kann ein Flow auch von Hand gestartet werden.
 - Flows, die eine Änderung aufhalten, bis sie genehmigt ist
 - Fristen, Erinnerungen und Eskalation je Schritt, automatische Schritte
 - FlowIQ für Vorgänge, zurzeit nur für Tickets
+
+## Zuständige aus den Stammdaten
+
+Ein Schritt kann an einen Skill-Pool gehen, eine Genehmigung an ein CAB. Bei Abstimmungen zählt SerMaTo die nötigen Stimmen, siehe `stammdaten.md`. Standard-Flows für Störung, Problem und Changes stehen in `aenderungen.md`, dort auch die BPMN-Ansicht.
+
+Zwei Prüfungen können den Schritt „In Umsetzung“ anhalten: fehlende Pflichtnachweise aus Resilience und blockierende Konflikte aus dem Change-Kalender.

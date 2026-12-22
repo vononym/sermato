@@ -13,3 +13,7 @@ SerMaTo gibt es auf Deutsch, Englisch und Französisch. Die Organisation gibt ei
 
 - Benachrichtigungen und Exporte in der Sprache der Person
 - KI-Übersetzung mit Hosting in Deutschland für das Produkt
+
+## Aufbau neuer Texte
+
+Zusammengesetzte Sätze bekommen ein Muster mit `{}` oder stehen in getrennten Elementen. Datum und Uhrzeit stehen in Elementen mit `data-nt`, sie sind schon in der Sprache der Person. In Grafiken und in Elementen mit `aria-hidden` erscheint kein Übersetzungsknopf.

@@ -15,6 +15,13 @@
 - Google liefert die Expressive-API als `MaterialExpressiveTheme` in Jetpack Compose (Android). Für das Web gibt es davon keine offizielle Fassung; im Web werden die Vorgaben als CSS-Tokens und eigene Komponenten umgesetzt. Referenz für Größen und Verhalten ist Compose Material3.
 - Bei `prefers-reduced-motion` entfallen Bewegungen.
 
+## Service im Mittelpunkt
+
+- **Bei jeder Funktion zuerst klären, wie sie mit Services zusammenhängt.** Jedes neue Objekt gehört zu mindestens einem Service, direkt oder nachvollziehbar abgeleitet, und erscheint auf der Serviceseite.
+- Listen bekommen eine filterbare Spalte „Service“, Detailseiten zeigen die Services mit dem Weg der Ableitung. Speichern ohne Bezug ist nicht möglich.
+- Gilt etwas wirklich für alle Services, wird das ausdrücklich gewählt (`*`), nie stillschweigend angenommen.
+- Abhängigkeiten stehen nur in einem Graphen: `REM.kanten()`.
+
 ## Servicekatalog
 
 - Der Servicekatalog ist der Kern des Datenmodells, siehe `docs/servicekatalog.md`. Jedes Ticket gehört zu Service, Serviceumgebung und SLA.
@@ -90,6 +97,26 @@
 - Regeln, Rechte und Datenmodell stehen in `docs/servicekosten.md`. Gerechnet wird nur in `prototyp/kosten-rechnen.js`, Texte stehen in `prototyp/kosten-texte.js`.
 - Nach jeder Änderung an der Rechenlogik: `node --test tests/*.test.js`.
 - Unbekannte Kosten nie als 0 behandeln.
+
+## Changes und Change-Kalender
+
+- Regeln stehen in `docs/aenderungen.md` und `docs/change-kalender.md`, die Logik nur in `prototyp/kalender-logik.js`. Kein Standard Change.
+- Kalendereinträge nie speichern, sie entstehen aus `r.fen`, `r.auf` und `S.kz`. Mögliche Auswirkungen nie als geplant zeigen.
+- Konflikte nie löschen, nur ihren Status ändern. Genehmigungen nie still entwerten.
+- Ereignisfarben nur aus `KFARB`, immer mit Symbol, Muster und Text.
+
+## Resilience
+
+- Regeln stehen in `docs/resilience.md`, Schwellen und Fristen nur in `prototyp/resilienz-recht.js` mit Fundstelle, Logik in `prototyp/resilienz-logik.js`.
+- Nie Konformität behaupten, nie Schwellen erfinden, Unbekanntes nie als „nein“ oder 0 behandeln.
+- Vorhandene Objekte ergänzen statt verdoppeln. Inhalte nur mit Resilience-Rolle zeigen.
+
+## Lernen, Pulse, Stammdaten, Anhänge
+
+- Regeln stehen in `docs/lernen.md`, `docs/pulse.md`, `docs/stammdaten.md`, `docs/kontaktkarte.md` und `docs/inhalte.md`.
+- Richtige Antworten kennt nur der Dienst in `lern-logik.js`. Meldungen aus Modulen laufen über `PUM.setze()`.
+- Jede Person gehört zu genau einer Organisation (`ORM.orgVon`), daraus folgen keine Rechte.
+- Neue Objektarten bekommen Anhänge über `O` in `anhang.js`. Attribute `data-…` je Modul eindeutig benennen, alle Module hören auf dieselben Eingaben.
 
 ## Audittrail
 

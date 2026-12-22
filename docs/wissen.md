@@ -20,7 +20,19 @@ Entwurf → Prüfschritte → produktiv schalten.
 5. Nach einer einstellbaren Zahl von Monaten steht der Artikel zur erneuten Prüfung an.
 6. Laufende Artikel behalten den Weg, mit dem sie eingereicht wurden.
 
+## Ausbau zum Knowledge Management
+
+- **Arten** wie Anleitung, FAQ, bekannter Fehler oder Learning Nugget, eigene Arten mit eigenen Feldern sind möglich.
+- **Editor** mit Überschriften, Schritten, Listen, Hinweisen, Tabellen, Bildern, Videos, Präsentationen, Code und Verweisen, siehe `inhalte.md`.
+- **Versionen:** Jede produktive Fassung bleibt erhalten und lässt sich vergleichen und wiederherstellen.
+- **Überprüfung:** Vorlaufzeit und Turnus sind einstellbar, fällige Artikel stehen im Fokus. Abgelaufene erscheinen nicht mehr im Portal.
+- **Feedback:** „Hat geholfen“ oder nicht, mit Kommentar. Negatives Feedback wird zur Aufgabe.
+- **Wissenslücken** aus Suchen ohne Treffer, häufigen Störungen, Anfragen und Rückfragen, als Vorschlag, den ein Mensch bestätigt.
+- **Auswertungen** zeigen Nutzung, Abdeckung je Service und Lernstand, keine Rangliste von Personen.
+
+Daten: `wa` Artikel, `wart` Arten, `wl` Lücken, `wfb` Feedback, `ws` Suchen ohne Treffer, `wk` Einstellungen. Tests: `wissen.test.js`, `lernen.test.js`, `format.test.js`.
+
 ## Noch offen
 
-- Bilder und Videos in Artikeln
-- Übernahme von CIs aus anderen Systemen, Beziehungen zwischen CIs
+- Übernahme von CIs aus anderen Systemen
+- Suche nach Bedeutung statt nach Wörtern, sie braucht einen Server

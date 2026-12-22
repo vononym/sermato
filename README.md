@@ -8,7 +8,7 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 
 - **Einfach:** Anwender wählen einen Service, den Rest regelt SerMaTo.
 - **Self-Service-Portal:** Mitarbeitende beschreiben ihr Anliegen, KI findet den Service, siehe `docs/portal.md`.
-- **Service im Mittelpunkt:** Der zentrale Servicekatalog ist das Herzstück, siehe `docs/servicekatalog.md`. Jede Anfrage und jede Störung gehört zu einem Service.
+- **Service im Mittelpunkt:** Jede Funktion klärt ihren Bezug zum Service. Der zentrale Servicekatalog ist das Herzstück, siehe `docs/servicekatalog.md`. Jede Anfrage und jede Störung gehört zu einem Service.
 - **Organisation und Support-Konten:** Die Organisation gibt Grundeinstellungen vor, darunter hat jeder Bereich ein eigenes Konto, siehe `docs/konten.md`.
 - **Einfache Rechte:** Mitarbeiter, Experten und zwei Arten von Admins, siehe `docs/rollenmodell.md`.
 - **Eigenes Gesicht:** Jedes Support-Konto kann ein eigenes Design und Portal-Design haben, siehe `docs/konten.md`.
@@ -23,6 +23,14 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 - **Barrierefrei:** Ziel WCAG 2.2 AA und EN 301 549, siehe `docs/barrierefreiheit.md`.
 - **Flows:** Schritte, Genehmigungen und Bedingungen für jedes Objekt, siehe `docs/flows.md`.
 - **Wissen:** Knowledge-Artikel mit Redaktions-Flow, siehe `docs/wissen.md`.
+- **Lernen:** Learning Nuggets mit drei Fragen, siehe `docs/lernen.md`.
+- **Störungen, Problems, Changes:** Flows nach ITIL, als BPMN und PDF, siehe `docs/aenderungen.md`.
+- **Change-Kalender:** Changes, Services und Ressourcen, mit Konflikten und Terminsuche, siehe `docs/change-kalender.md`.
+- **Resilience:** Digitale operationale Resilienz nach DORA, siehe `docs/resilience.md`.
+- **Pulse:** Meldungen für genau die richtigen Menschen, siehe `docs/pulse.md`.
+- **Kontaktkarte:** Tickets am Telefon aufnehmen, Beschwerden und Lob, siehe `docs/kontaktkarte.md`.
+- **Stammdaten und CMDB:** siehe `docs/stammdaten.md`.
+- **Texte und Anhänge:** offenes Format für Schnittstellen, siehe `docs/inhalte.md`.
 - **Kosten verstehen:** Service Owner ermitteln, was ihre Services kosten, siehe `docs/servicekosten.md`.
 - **Hosting in Deutschland.**
 - **Design:** ausschließlich Google Material 3 mit M3 Expressive, siehe `CLAUDE.md`.

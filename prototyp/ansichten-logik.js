@@ -2,7 +2,7 @@
    Zeile: {titel, sub, w: {spalte: Text oder [Texte]}, s: {spalte: Sortierwert}}. Ansicht: {id, typ, name, von, teil, form, q, filt, sort, ab, gr} */
 (function (root) {
   const FORM = ['tabelle', 'liste', 'gross', 'klein'], liste = v => [].concat(v ?? '').filter(x => x !== ''), text = v => liste(v).join(', ');
-  const passt = (z, a) => { const q = String(a.q || '').trim().toLowerCase(); return (!q || q.split(/\s+/).every(x => [z.titel, z.sub, z.such || '', ...Object.values(z.w).map(text)].join(' ').toLowerCase().includes(x))) && Object.entries(a.filt || {}).every(([k, v]) => v === '' || v === undefined || (v === '–' ? !liste(z.w[k]).length : liste(z.w[k]).includes(v))); };
+  const passt = (z, a) => { const q = String(a.q || '').trim().toLowerCase(); return (!q || q.split(/\s+/).every(x => [z.titel, z.sub, z.such || '', ...Object.values(z.w).map(text)].join(' ').toLowerCase().includes(x))) && Object.entries(a.filt || {}).every(([k, v]) => v === '' || v === undefined || (v === '–' ? !liste(z.w[k]).length : v === '§' ? liste(z.w[k]).length > 0 : liste(z.w[k]).includes(v))); };
   const wert = (z, k) => k === 'titel' ? z.titel : z.s?.[k] ?? text(z.w[k]);
   const vergleich = (x, y) => { const lx = x === '' || x === null || x === undefined, ly = y === '' || y === null || y === undefined; return lx || ly ? lx - ly : typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'de', { numeric: true }); };
   /* Leere Werte stehen immer hinten, auch absteigend */

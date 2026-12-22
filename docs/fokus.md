@@ -8,6 +8,8 @@ Die Startseite der Experten und Kontoadmins. Eine einzige Liste zeigt alles, was
 - Genehmigungen
 - Knowledge-Artikel, die auf Prüfung oder Freigabe warten oder erneut geprüft werden müssen
 - Kostenmodelle zur Freigabe und zugewiesene Fragen aus der Kostenermittlung
+- Learning Nuggets, Wissenslücken, Feedback, Kenntnisnahmen aus Pulse
+- Aufgaben aus Resilience und aus dem Change-Kalender
 - eigene Wiedervorlagen
 
 Schritte, die noch auf andere warten, erscheinen erst, wenn sie an der Reihe sind. Sortiert wird nach Termin: Überfällig, Heute, nächste 7 Tage, Später, Ohne Termin.

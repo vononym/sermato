@@ -66,3 +66,7 @@ Jeder Service hat einen Service Provider, siehe `organisationen.md`.
 - Preise je Serviceangebot
 - Aufgaben von Problem, Change und Release Manager (eigene Ticketkategorien)
 - Abhängigkeiten zwischen Services und Serviceumgebungen
+
+## Bezug zum Service
+
+Alles in SerMaTo hängt an einem Service, direkt oder nachvollziehbar abgeleitet: Tickets, Problems, Changes, Wissen, Learning Nuggets, CIs, Kosten, Risiken, Kontrollen, Maßnahmen, Verträge, Pläne, Tests, Audits, Konflikte. Die Serviceseite führt es zusammen: SLAs, Umgebungen, Angebote, CIs, Wissen, Geschäftsfunktion, Risiken, geplante Änderungen, Abhängigkeiten, offene Tickets und Kosten.

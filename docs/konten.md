@@ -38,3 +38,13 @@ Geerbte Werte werden nicht kopiert. Ändert die Organisation etwas, wirkt es sof
 
 - Vorgaben, die Konten nicht ändern dürfen
 - Umrechnungskurse automatisch und mit Stichtag
+
+## Weitere Einstellungen
+
+| Einstellung | Organisation | Konto |
+| --- | --- | --- |
+| Anrede | Vorgabe | erbt oder eigener Wert |
+| Beschwerden, Lob | Vorgabe | erbt oder eigener Wert |
+| Resilience-relevant | – | nur je Konto, Kontoadmin oder Globaler Admin |
+
+Sprache und Anrede kann jede Person im Profil selbst wählen.
