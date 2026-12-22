@@ -21,6 +21,7 @@ Automatisch geprüft mit axe-core über alle Bereiche, hell und dunkel: kein bek
 
 ## Noch offen
 
+- Umschalter für Tag und Nacht. Bis dahin gilt die Einstellung des Geräts.
 - Prüfung mit Screenreadern (NVDA, JAWS, VoiceOver), Sprachsteuerung und 400 % Zoom durch Menschen, auch durch Betroffene
 - Erklärung zur Barrierefreiheit, Dokumentation und Support nach EN 301 549 Kapitel 12
 - Unabhängiger Prüfbericht vor dem ersten Kundeneinsatz

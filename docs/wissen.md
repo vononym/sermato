@@ -4,7 +4,7 @@ Ein Knowledge-Artikel ist eine kurze Anleitung, die Mitarbeitenden im Portal unt
 
 ## Zuordnung
 
-- Jeder Artikel gehört zu genau einem Service. Ohne weitere Auswahl gilt er für den ganzen Service.
+- Jeder Artikel gehört zu genau einem Service, ohne Service lässt sich keiner anlegen. Die Ansicht „Wissen“ ist deshalb nach Service gruppiert. Ohne weitere Auswahl gilt er für den ganzen Service.
 - Er kann auf eine oder mehrere Serviceumgebungen und auf Configuration Items (CI) begrenzt werden. Dann erscheint er nur dort.
 - Ein CI (Gerät, Server, Software, Raum) gehört zu mindestens einer Serviceumgebung. Pro CI ist festgelegt, ob Mitarbeitende es im Portal auswählen können.
 - Der genaueste Artikel wird zuerst vorgeschlagen: CI vor Serviceumgebung vor Service.
