@@ -8,6 +8,7 @@
 | Einstellung | Organisation | Support-Konto |
 | --- | --- | --- |
 | Name, Owner, Icon und Icon-Farbe | eigene | eigene |
+| Organisationen (Service Provider) | sichtbar für alle | nur im eigenen Konto |
 | Sprache, Zeitzone, Währung | Vorgabe | erbt oder eigener Wert, je Feld |
 | Vertretung durch Personen, durch Teams | nur hier | nein |
 | Farben im Arbeitsbereich | Vorgabe | erbt oder eigene |
@@ -35,6 +36,5 @@ Geerbte Werte werden nicht kopiert. Ändert die Organisation etwas, wirkt es sof
 
 ## Noch offen
 
-- Übersetzte Texte: Die Sprache wird gespeichert und vererbt, der Prototyp zeigt aber nur Deutsch.
 - Vorgaben, die Konten nicht ändern dürfen
 - Umrechnungskurse automatisch und mit Stichtag

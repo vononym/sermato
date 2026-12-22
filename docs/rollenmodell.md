@@ -16,7 +16,7 @@ Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Se
 | --- | --- | --- | --- | --- |
 | Self-Service-Portal: Services bestellen, Störungen melden, eigene Tickets | ja | ja | ja | ja |
 | Alle Tickets sehen und bearbeiten, Bereiche dazuholen | nein | ja | ja | ja |
-| Services, Bereitstellungen, Angebote, SLAs, Servicerollen besetzen | nein | alle | eigenes Konto | alle |
+| Services, Serviceumgebungen, Angebote, SLAs, Servicerollen besetzen | nein | alle | eigenes Konto | alle |
 | FlowIQ und Audittrail | nein | nein | Tickets mit Beteiligung des eigenen Kontos | alle |
 | Personen, Teams, Zugriffsrollen | nein | nein | eigenes Konto | alle |
 | Knowledge-Artikel vorschlagen | nein | ja | ja | ja |

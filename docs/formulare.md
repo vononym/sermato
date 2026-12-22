@@ -14,7 +14,7 @@ Service → Anfragevorlage → Formular → Angaben im Ticket
 ## Bedingungen
 
 1. **Service:** Das Formular erscheint, sobald der Service mit der passenden Vorlage gewählt wird.
-2. **Bereitstellung und Gruppe:** Je Vorlage einschränkbar, z. B. nur bei „Netzwerkdruck Hamburg“ oder nur für VIPs.
+2. **Serviceumgebung und Gruppe:** Je Vorlage einschränkbar, z. B. nur bei „Netzwerkdruck Hamburg“ oder nur für VIPs.
 3. **Zwischen Feldern:** Ein Feld erscheint nur, wenn ein Feld weiter oben einen bestimmten Wert hat, nicht hat oder ausgefüllt ist. Das wirkt auch über mehrere Stufen. Pflicht gilt nur für sichtbare Felder.
 
 Feldarten: kurzer Text, langer Text, Zahl, Datum, Auswahl, Mehrfachauswahl, Ja oder Nein, Person.

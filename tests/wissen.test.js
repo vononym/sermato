@@ -1,6 +1,6 @@
 const test = require('node:test'), assert = require('node:assert/strict'), W = require('../prototyp/wissen-logik.js'), P = require('../prototyp/portal-suche.js');
 const A = (id, x = {}) => ({ id, svc: 's9', i: { titel: 'Papierstau beheben', worte: 'papierstau klemmt', schritte: ['x'], min: 2, bst: [], ci: [], ...x } }), CI = [{ id: 'c1', name: 'DR-HH-301', ort: 'Etage 3', bst: ['hh'] }, { id: 'c2', name: 'DR-HH-401', ort: 'Etage 4', bst: ['hh'] }];
-test('Geltungsbereich: Service, Bereitstellungen, CI', () => {
+test('Geltungsbereich: Service, Serviceumgebungen, CI', () => {
   assert.ok(W.gilt(A('a'), { svc: 's9', b: 'hh' })); assert.ok(!W.gilt(A('a'), { svc: 's2', b: 'x' }));
   const b = A('b', { bst: ['hh', 'b2'] }); assert.ok(W.gilt(b, { svc: 's9', b: 'hh' })); assert.ok(!W.gilt(b, { svc: 's9', b: 'ffm' }));
   const c = A('c', { ci: ['c1'] }); assert.ok(W.gilt(c, { svc: 's9', b: 'hh', ci: 'c1' })); assert.ok(!W.gilt(c, { svc: 's9', b: 'hh', ci: 'c2' })); assert.ok(!W.gilt(c, { svc: 's9', b: 'hh' }), 'ohne Gerät kein Gerätartikel');

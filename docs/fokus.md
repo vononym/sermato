@@ -26,7 +26,7 @@ Schritte, die noch auf andere warten, erscheinen erst, wenn sie an der Reihe sin
 
 ## Vertretung
 
-- Vertretbar sind: persönlich zugewiesene Genehmigungen, jede Servicerolle je Konto, jedes Team, Kontoadmin und Konto-Designer.
+- Vertretbar sind: persönlich zugewiesene Genehmigungen und Aufgaben, jede Servicerolle je Konto, jedes Team, Kontoadmin und Konto-Designer.
 - Zeitraum von bis, das Ende ist freiwillig. Je Rolle gilt eine Vertretung. Die vertretene Person behält ihre Rechte.
 - Eintragen kann jede Person für sich, der Kontoadmin für sein Konto, der Globale Admin für alle.
 - Die Organisation legt unter Einstellungen und Design fest, ob Personen und ob Teams vertreten dürfen. Ausgeschaltete Vertretungen ruhen und werden nicht gelöscht.

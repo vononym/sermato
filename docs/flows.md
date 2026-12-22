@@ -8,12 +8,13 @@ Zu finden unter Verwaltung › Flows. Ein Flow legt fest, wer was in welcher Rei
 | --- | --- |
 | Serviceanfrage | gestellt, abgeschlossen |
 | Störung | gemeldet, behoben |
-| Service, Servicebereitstellung, Serviceangebot | angelegt |
+| Service, Serviceumgebung, Serviceangebot | angelegt |
 | SLA | veröffentlicht, beendet |
 | Configuration Item | angelegt, geändert, gelöscht |
 | Knowledge-Artikel | produktiv geschaltet, zurückgezogen |
 | Kostenmodell | freigegeben |
 | Person | angelegt, andere Rechte |
+| Organisation | angelegt, für alle Konten sichtbar |
 | Konto | angelegt |
 
 Außer beim Kostenmodell kann ein Flow auch von Hand gestartet werden.
@@ -25,14 +26,14 @@ Außer beim Kostenmodell kann ein Flow auch von Hand gestartet werden.
 
 ## Schritte
 
-- Art: Aufgabe oder Genehmigung. Zuständig: Bereich, Team oder Servicerolle des Service.
+- Art: Aufgabe oder Genehmigung. Zuständig: Bereich, Team Servicerolle des Service oder eine Person oder ein Team aus dem Formular.
 - „Beginnt nach“ kann mehrere Schritte nennen. Verweise zeigen nur nach oben, Kreise sind so ausgeschlossen.
-- Bedingungen beziehen sich auf Formularfelder, Personengruppe, Bereitstellung oder CI-Art. Vertrauliche Felder stehen nicht zur Wahl.
+- Bedingungen beziehen sich auf Formularfelder, Personengruppe, Serviceumgebung oder CI-Art. Vertrauliche Felder stehen nicht zur Wahl.
 - Entfällt ein Schritt, wartet der nächste auf dessen Vorgänger.
 
 ## Genehmigungen
 
-- Wer den Vorgang ausgelöst hat, kann ihn nicht selbst genehmigen. Kontoadmin des Bereichs und Globaler Admin vertreten.
+- Wer den Vorgang ausgelöst hat, kann ihn nicht selbst genehmigen. Genehmigen kann nur, wer zuständig ist oder vertritt. Adminrechte reichen nicht.
 - Eine Ablehnung braucht eine Begründung und beendet Ticket oder Vorgang.
 
 ## Regeln

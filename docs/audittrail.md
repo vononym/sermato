@@ -19,7 +19,7 @@ Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Auswertung in Fl
 | `ticketart` | z. B. Serviceanfrage, Störung |
 | `servicekategorie` | Kategorie des Services, z. B. Infrastruktur › Drucken |
 | `service` | betroffener Service |
-| `bereitstellung`, `serviceangebot`, `sla` | aus dem SLA des Tickets |
+| `serviceumgebung`, `serviceangebot`, `sla` | aus dem SLA des Tickets |
 | `ci` | betroffenes Configuration Item |
 | `aktivitaet` | fester Wert aus der Liste unten |
 | `schritt` | Name des Schritts |
@@ -29,7 +29,7 @@ Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Auswertung in Fl
 
 ## Aktivitäten
 
-Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt, Kostensatz geändert. Rolle ergänzt, Rolle besetzt. Bereitstellung angelegt, Serviceangebot angelegt, SLA veröffentlicht, SLA beendet. Servicekategorie angelegt, umbenannt, gelöscht, geändert. Person angelegt, Zugriffsrechte geändert. Konto-Design geändert, Icon geändert. Zuordnung im Portal übernommen (KI-Vorschlag oder Schnellsuche), weitere Person betroffen, Bewertung abgegeben, selbst gelöst. Formular und Anfragevorlage: angelegt, geändert, gelöscht. Formular ausgefüllt (ohne die eingegebenen Werte). Kostenmodell, Position, Umlage und Ermittlung: angelegt, geändert, gelöscht, eingereicht, freigegeben, zurückgewiesen, archiviert, exportiert.
+Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt, Kostensatz geändert. Rolle ergänzt, Rolle besetzt. Serviceumgebung angelegt, Serviceangebot angelegt, SLA veröffentlicht, SLA beendet. Servicekategorie angelegt, umbenannt, gelöscht, geändert. Person angelegt, Zugriffsrechte geändert. Konto-Design geändert, Icon geändert. Zuordnung im Portal übernommen (KI-Vorschlag oder Schnellsuche), weitere Person betroffen, Bewertung abgegeben, selbst gelöst. Formular und Anfragevorlage: angelegt, geändert, gelöscht. Formular ausgefüllt (ohne die eingegebenen Werte). Kostenmodell, Position, Umlage und Ermittlung: angelegt, geändert, gelöscht, eingereicht, freigegeben, zurückgewiesen, archiviert, exportiert.
 
 „Freigegeben“ und „begonnen“ sind getrennt, damit Wartezeit und Bearbeitungszeit unterscheidbar sind.
 

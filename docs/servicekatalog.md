@@ -7,15 +7,15 @@ Der zentrale Servicekatalog ist das Herzstück von SerMaTo. Jedes Ticket, ob Ser
 | Begriff | Bedeutung | Beispiel |
 | --- | --- | --- |
 | **Service** | Eintrag im Katalog mit Beschreibung, Rollen und Flow. Nur intern sichtbar. | Netzwerkdruck |
-| **Servicebereitstellung** | Konkrete Form, in der ein Service läuft (in anderen Tools „Service-Instanz“). Darauf beziehen sich Störungen. | Netzwerkdruck Hamburg |
+| **Serviceumgebung** | Konkrete Form, in der ein Service läuft (in anderen Tools „Service-Instanz“, englisch „Service Environment“). Darauf beziehen sich Störungen. | Netzwerkdruck Hamburg |
 | **Serviceangebot** | Leistungsumfang und Zusagen: Servicezeit, Frist für Anfragen, Frist für Störungen | Premium Netzwerkdruck (inkl. Farbe und A3) |
-| **SLA** | Verbindet eine Bereitstellung mit einem Serviceangebot für eine Gruppe von Konsumenten. Erst dadurch ist sie veröffentlicht. | Premium Netzwerkdruck in Hamburg für VIPs |
+| **SLA** | Verbindet eine Serviceumgebung mit einem Serviceangebot für eine Gruppe von Konsumenten. Erst dadurch ist sie veröffentlicht. | Premium Netzwerkdruck in Hamburg für VIPs |
 
-Alle vier haben einen eigenen, vollständigen Namen. Den Namen des SLA schlägt SerMaTo aus Angebot, Bereitstellung und Gruppe vor.
+Alle vier haben einen eigenen, vollständigen Namen. Den Namen des SLA schlägt SerMaTo aus Angebot, Serviceumgebung und Gruppe vor.
 
-Ein Service hat beliebig viele Bereitstellungen und Serviceangebote. Ein SLA gehört zu genau einer Bereitstellung und einem Serviceangebot.
+Ein Service hat beliebig viele Serviceumgebungen und Serviceangebote. Ein SLA gehört zu genau einer Serviceumgebung und einem Serviceangebot.
 
-**Configuration Items** hängen an Bereitstellungen, siehe `wissen.md`. Die Schritte einer Anfrage legt ein Flow fest, sonst der Standard-Flow des Service, siehe `flows.md`.
+**Configuration Items** hängen an Serviceumgebungen, siehe `wissen.md`. Die Schritte einer Anfrage legt ein Flow fest, sonst der Standard-Flow des Service, siehe `flows.md`.
 
 ## Servicekategorien
 
@@ -30,17 +30,17 @@ Jeder Service hat mindestens eine Anfragevorlage. Sie legt fest, was angefragt w
 
 ## Regeln
 
-1. Konsumenten sehen nie den Service selbst, nur Bereitstellungen mit aktivem SLA für ihre Gruppe.
-2. Gelten für eine Bereitstellung mehrere SLAs, zählt das speziellere vor „Alle Mitarbeitenden“.
-3. Jedes Ticket speichert Service, Bereitstellung und SLA. Die Frist ergibt sich aus dem Serviceangebot.
+1. Konsumenten sehen nie den Service selbst, nur Serviceumgebungen mit aktivem SLA für ihre Gruppe.
+2. Gelten für eine Serviceumgebung mehrere SLAs, zählt das speziellere vor „Alle Mitarbeitenden“.
+3. Jedes Ticket speichert Service, Serviceumgebung und SLA. Die Frist ergibt sich aus dem Serviceangebot.
 4. Störungen nimmt das First Level Team auf, danach behebt sie das Support Team.
 5. Ein SLA lässt sich erst veröffentlichen, wenn Service Owner, Support Team und First Level Team besetzt sind.
-6. Ein beendetes SLA blendet die Bereitstellung aus. Offene Tickets laufen mit den alten Zusagen weiter.
+6. Ein beendetes SLA blendet die Serviceumgebung aus. Offene Tickets laufen mit den alten Zusagen weiter.
 7. Services pflegen alle Experten, der Kontoadmin des verantwortlichen Bereichs und der Globale Admin.
 
 ## Servicerollen
 
-First Level Team und Support Team lassen sich je Servicebereitstellung überschreiben, sonst gilt das Team des Service. Laufende Tickets behalten ihr Team.
+First Level Team und Support Team lassen sich je Serviceumgebung überschreiben, sonst gilt das Team des Service. Laufende Tickets behalten ihr Team.
 
 | Rolle | Besetzt mit |
 | --- | --- |
@@ -54,9 +54,15 @@ First Level Team und Support Team lassen sich je Servicebereitstellung überschr
 
 Weitere Rollen ergänzt der Globale Admin, ohne dass Code geändert wird.
 
+## Mitgelieferter Service
+
+Jede Installation bringt in der IT den Service **SerMaTo** (Kategorie Service Management) mit der Serviceumgebung „SerMaTo Produktiv“, Serviceangebot und SLA mit. Die Anfragevorlage **Neuer Service** fragt die Servicerollen ab. Der genannte Service Owner bekommt die erste Aufgabe, bestimmt das Support Team, beschreibt den Service und legt ihn direkt aus dem Ticket an. Formular und Flow sind frei änderbar.
+
+Jeder Service hat einen Service Provider, siehe `organisationen.md`.
+
 ## Noch offen
 
 - Fristen nach Servicezeit statt nach Kalenderzeit berechnen
 - Preise je Serviceangebot
 - Aufgaben von Problem, Change und Release Manager (eigene Ticketkategorien)
-- Abhängigkeiten zwischen Services und Bereitstellungen
+- Abhängigkeiten zwischen Services und Serviceumgebungen

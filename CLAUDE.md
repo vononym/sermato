@@ -17,10 +17,10 @@
 
 ## Servicekatalog
 
-- Der Servicekatalog ist der Kern des Datenmodells, siehe `docs/servicekatalog.md`. Jedes Ticket gehört zu Service, Bereitstellung und SLA.
-- Begriffe einheitlich verwenden: Service, Servicebereitstellung (kurz Bereitstellung, nicht „Instanz“), Serviceangebot, SLA. Musterbeispiel: Netzwerkdruck, Netzwerkdruck Hamburg, Premium Netzwerkdruck, Premium Netzwerkdruck in Hamburg für VIPs.
+- Der Servicekatalog ist der Kern des Datenmodells, siehe `docs/servicekatalog.md`. Jedes Ticket gehört zu Service, Serviceumgebung und SLA.
+- Begriffe einheitlich verwenden: Service, Serviceumgebung (englisch Service Environment, nicht „Instanz“ oder „Bereitstellung“), Serviceangebot, SLA. Musterbeispiel: Netzwerkdruck, Netzwerkdruck Hamburg, Premium Netzwerkdruck, Premium Netzwerkdruck in Hamburg für VIPs.
 - Jeder Service gehört zu genau einer Servicekategorie, höchstens zwei Stufen. „Kategorie“ meint immer die Servicekategorie, Serviceanfrage und Störung sind Ticketarten.
-- Konsumenten sehen nur Bereitstellungen mit aktivem SLA.
+- Konsumenten sehen nur Serviceumgebungen mit aktivem SLA.
 
 ## Rollenmodell
 
@@ -32,7 +32,7 @@
 - Mitarbeitende arbeiten nur im Portal, nie in der Oberfläche der Experten. Regeln stehen in `docs/portal.md`.
 - KI-Antworten nie ungeprüft übernehmen: `pruefen()` lässt nur Services zu, für die die Person ein gültiges SLA hat. Die KI bekommt auch nur diese genannt.
 - Das Portal muss ohne KI funktionieren. Vor dem Absenden bestätigt immer ein Mensch.
-- Keine internen Begriffe (SLA, Bereitstellung, Umlage) in Texten für Mitarbeitende, Namen von SLAs ausgenommen.
+- Keine internen Begriffe (SLA, Serviceumgebung, Umlage) in Texten für Mitarbeitende, Namen von SLAs ausgenommen.
 
 ## Konten
 
@@ -44,8 +44,29 @@
 
 - Regeln stehen in `docs/fokus.md`, die Logik nur in `prototyp/fokus-logik.js`.
 - Die Arbeitsliste heißt **Fokus**, nie Inbox oder Tickets. Neue Arten von Arbeit liefern ihre Einträge an `liste()` in `prototyp/fokus.js`.
-- Servicerollen nie direkt vergleichen: `hat(s, rolle)` prüft Rolle und Vertretung, `inhaber()` liefert Personen, `rolle(s, bst, k)` das Team samt Überschreibung der Bereitstellung.
+- Servicerollen nie direkt vergleichen: `hat(s, rolle)` prüft Rolle und Vertretung, `inhaber()` liefert Personen, `rolle(s, bst, k)` das Team samt Überschreibung der Serviceumgebung.
 - `admE()` ist der echte Kontoadmin, `adm()` auch die Vertretung. Rechte vergeben darf nur `admE()`.
+
+## Barrierefreiheit
+
+- Maßstab ist WCAG 2.2 AA mit EN 301 549 V4.1.1, Regeln stehen in `docs/barrierefreiheit.md`. Jede neue Ansicht wird hell, dunkel und bei 320 Pixel Breite geprüft.
+
+## Sprachen
+
+- Regeln stehen in `docs/sprachen.md`. Neue Texte entstehen auf Deutsch und bekommen sofort einen Eintrag in `prototyp/sprache-texte.js`.
+- Neue Inhaltsfelder in `inhalte()` in `prototyp/sprache.js` aufnehmen, vertrauliche mit `ki: 0`.
+
+## Nachrichten, Organisationen, Ansichten
+
+- Regeln stehen in `docs/nachrichten.md`, `docs/organisationen.md` und `docs/ansichten.md`, die Logik nur in den Dateien `*-logik.js`.
+- Den Status ändern nur zuständige Teams: `darfSchritt`, `darfTicket`. Interne Nachrichten nie im Portal, im Audittrail oder in der Verwaltung zeigen.
+- Neue Objektlisten nutzen immer `av(typ)`.
+
+## Navigation
+
+- Links die Leiste mit Menü, Hinzufügen-Knopf und Bereichen. Der Hinzufügen-Knopf ist `button.fab` in der Ansicht und wandert von selbst in die Leiste.
+- Einstellungen stehen im Menü der Person: Profil, Konto, Organisation.
+- Das Band oben rechts zeigt die Systemumgebung (DEV, QA, PROD) aus `prototyp/umgebung.js`. Sie ist nicht die Serviceumgebung.
 
 ## Flows
 

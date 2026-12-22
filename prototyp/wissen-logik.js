@@ -3,12 +3,12 @@
 (function (root) {
   const PS = typeof module !== 'undefined' && module.exports ? require('./portal-suche.js') : root.PortalSuche;
   const eng = i => i.bst.length > 0 || i.ci.length > 0;
-  /* Passt der Artikel zur Auswahl aus Service, Bereitstellung und (falls bekannt) CI? */
+  /* Passt der Artikel zur Auswahl aus Service, Serviceumgebung und (falls bekannt) CI? */
   const gilt = (a, w) => a.svc === w.svc && (!eng(a.i) || a.i.bst.includes(w.b) || !!w.ci && a.i.ci.includes(w.ci));
   /* Darf die Person den Artikel im Portal sehen? deckung: [{svc, b}] mit gültigem SLA, cis: [{id, bst:[]}] */
   const sichtbar = (a, deckung, cis) => { const b = new Set(deckung.filter(d => d.svc === a.svc).map(d => d.b)); return b.size > 0 && (!eng(a.i) || a.i.bst.some(x => b.has(x)) || a.i.ci.some(c => cis.find(x => x.id === c)?.bst.some(x => b.has(x)))); };
   const treffer = (a, text) => { const q = PS.worte(text), w = PS.worte(`${a.i.titel} ${a.i.worte}`); return [...new Set(q)].reduce((s, x) => s + Math.max(0, ...w.map(y => PS.trifft(x, y))), 0); };
-  /* Bester Artikel: am CI vor an der Bereitstellung vor am Service, bei Gleichstand der mit mehr Worttreffern */
+  /* Bester Artikel: am CI vor an der Serviceumgebung vor am Service, bei Gleichstand der mit mehr Worttreffern */
   function beste(l, w, text, kiId) {
     const p = l.filter(a => gilt(a, w)).map(a => ({ a, t: treffer(a, text), s: w.ci && a.i.ci.includes(w.ci) ? 2 : a.i.bst.includes(w.b) ? 1 : 0 })).filter(x => x.t > 0 || x.s === 2 || x.a.id === kiId);
     return p.sort((x, y) => (y.s === 2) - (x.s === 2) || (y.a.id === kiId) - (x.a.id === kiId) || (y.t + y.s) - (x.t + x.s))[0]?.a || null;

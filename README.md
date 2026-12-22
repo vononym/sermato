@@ -16,6 +16,11 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 - **Zusammenarbeit:** Mehrere Bereiche arbeiten an derselben Anfrage.
 - **Nachvollziehbar:** Ein lückenloser Audittrail ermöglicht FlowIQ, das Process Mining von SerMaTo, siehe `docs/audittrail.md`.
 - **Passende Formulare:** Je nach Service erscheinen Zusatzfelder im Ticket, siehe `docs/formulare.md`.
+- **Nachrichten:** Öffentlich und intern, direkt im Ticket, siehe `docs/nachrichten.md`.
+- **Organisationen:** Interne und externe Service Provider, siehe `docs/organisationen.md`.
+- **Ansichten:** Tabelle, Liste und Karten, gespeichert und geteilt, siehe `docs/ansichten.md`.
+- **Drei Sprachen:** Deutsch, Englisch, Französisch, auch für Inhalte, siehe `docs/sprachen.md`.
+- **Barrierefrei:** Ziel WCAG 2.2 AA und EN 301 549, siehe `docs/barrierefreiheit.md`.
 - **Flows:** Schritte, Genehmigungen und Bedingungen für jedes Objekt, siehe `docs/flows.md`.
 - **Wissen:** Knowledge-Artikel mit Redaktions-Flow, siehe `docs/wissen.md`.
 - **Kosten verstehen:** Service Owner ermitteln, was ihre Services kosten, siehe `docs/servicekosten.md`.

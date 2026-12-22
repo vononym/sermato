@@ -44,7 +44,7 @@ Entwurf → In Prüfung → Freigegeben → Ersetzt → Archiviert. Freigegebene
 
 | Tabelle | Inhalt | Wichtige Regeln |
 | --- | --- | --- |
-| `service_cost_model` | Version einer Kalkulation | Fremdschlüssel auf Service, optional Angebot und Bereitstellung. Eindeutig: Service, Angebot, Bereitstellung, Szenario, Version |
+| `service_cost_model` | Version einer Kalkulation | Fremdschlüssel auf Service, optional Angebot und Serviceumgebung. Eindeutig: Service, Angebot, Serviceumgebung, Szenario, Version |
 | `service_cost_item` | einzelne Position | gehört zu genau einem Modell, Beträge als `NUMERIC(18,4)`, Betrag darf leer sein |
 | `cost_discovery_question` | Frage der Ermittlung | Kategorie, Reihenfolge, aktiv |
 | `cost_discovery_response` | Antwort, Verantwortlicher, Hinweis | eindeutig je Modell und Frage |
