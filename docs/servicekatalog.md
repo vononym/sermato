@@ -15,6 +15,8 @@ Alle vier haben einen eigenen, vollständigen Namen. Den Namen des SLA schlägt 
 
 Ein Service hat beliebig viele Bereitstellungen und Serviceangebote. Ein SLA gehört zu genau einer Bereitstellung und einem Serviceangebot.
 
+**Configuration Items** hängen an Bereitstellungen, siehe `wissen.md`. Den Ablauf einer Anfrage legt ein Workflow fest, sonst der Standardablauf des Service, siehe `workflows.md`.
+
 ## Servicekategorien
 
 - Kategorien stehen vor den Services und haben höchstens zwei Stufen, z. B. Infrastruktur › Drucken.
@@ -46,6 +48,7 @@ Jeder Service hat mindestens eine Anfragevorlage. Sie legt fest, was angefragt w
 | Problem Manager | Person |
 | Change Manager | Person |
 | Release Manager | Person |
+| Knowledge Manager | Person, schaltet Knowledge-Artikel produktiv, siehe `wissen.md` |
 
 Weitere Rollen ergänzt der Globale Admin, ohne dass Code geändert wird.
 

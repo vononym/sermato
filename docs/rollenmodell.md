@@ -2,9 +2,9 @@
 
 Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Servicerollen wie Service Owner sagen dagegen, wer für einen Service zuständig ist, siehe `servicekatalog.md`.
 
-- **Mitarbeiter:** alle im Unternehmen
+- **Mitarbeiter:** alle in der Organisation
   - **Experte:** wer an mindestens einer Serviceerbringung beteiligt ist
-    - **Konto-Designer:** Unterrolle, gestaltet Formulare, Anfragevorlagen und Konto-Design des eigenen Kontos, siehe `formulare.md`
+    - **Konto-Designer:** Unterrolle, gestaltet Formulare, Workflows, Redaktionsprozess und Design des eigenen Kontos, siehe `formulare.md`
     - **Service Owner:** Unterrolle, führt die Kostenmodelle der eigenen Services, siehe `servicekosten.md`
   - **Admin**
     - **Kontoadmin:** verwaltet das eigene Konto
@@ -19,8 +19,10 @@ Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Se
 | Services, Bereitstellungen, Angebote, SLAs, Servicerollen besetzen | nein | alle | eigenes Konto | alle |
 | Prozesse und Audittrail | nein | nein | Tickets mit Beteiligung des eigenen Kontos | alle |
 | Personen, Teams, Zugriffsrollen | nein | nein | eigenes Konto | alle |
-| Formulare, Anfragevorlagen | nein | nur Konto-Designer, eigenes Konto | eigenes Konto | alle |
-| Konto-Design | nein | nur Konto-Designer, eigenes Konto | eigenes Konto | alle und Unternehmen |
+| Knowledge-Artikel vorschlagen | nein | ja | ja | ja |
+| Knowledge-Artikel produktiv schalten | nein | nur Knowledge Manager des Service | nur als Knowledge Manager | nur als Knowledge Manager |
+| Formulare, Anfragevorlagen, Workflows, Redaktionsprozess | nein | nur Konto-Designer, eigenes Konto | eigenes Konto | alle |
+| Einstellungen und Design | nein | nur Konto-Designer, eigenes Konto | eigenes Konto | Organisation und alle |
 | Kostensätze | nein | nein | eigenes Konto | alle |
 | Konten, Servicekategorien, Liste der Servicerollen | nein | nein | nein | ja |
 | Globale Admins ernennen | nein | nein | nein | ja |

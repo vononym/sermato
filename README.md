@@ -9,12 +9,14 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 - **Einfach:** Anwender wählen einen Service, den Rest regelt SerMaTo.
 - **Self-Service-Portal:** Mitarbeitende beschreiben ihr Anliegen, KI findet den Service, siehe `docs/portal.md`.
 - **Service im Mittelpunkt:** Der zentrale Servicekatalog ist das Herzstück, siehe `docs/servicekatalog.md`. Jede Anfrage und jede Störung gehört zu einem Service.
-- **Konten für Bereiche:** Jeder Bereich kann ein eigenes Konto mit eigenen Services und Aufgaben haben.
+- **Organisation und Support-Konten:** Die Organisation gibt Grundeinstellungen vor, darunter hat jeder Bereich ein eigenes Konto, siehe `docs/konten.md`.
 - **Einfache Rechte:** Mitarbeiter, Experten und zwei Arten von Admins, siehe `docs/rollenmodell.md`.
-- **Eigenes Gesicht:** Jedes Konto hat ein Konto-Design, siehe `docs/konto-design.md`.
+- **Eigenes Gesicht:** Jedes Support-Konto kann ein eigenes Design und Portal-Design haben, siehe `docs/konten.md`.
 - **Zusammenarbeit:** Mehrere Bereiche arbeiten an derselben Anfrage.
 - **Nachvollziehbar:** Ein lückenloser Audittrail ermöglicht Process Mining, siehe `docs/audittrail.md`.
 - **Passende Formulare:** Je nach Service erscheinen Zusatzfelder im Ticket, siehe `docs/formulare.md`.
+- **Workflows:** Schritte, Genehmigungen und Bedingungen für jedes Objekt, siehe `docs/workflows.md`.
+- **Wissen:** Knowledge-Artikel mit redaktionellem Prozess, siehe `docs/wissen.md`.
 - **Kosten verstehen:** Service Owner ermitteln, was ihre Services kosten, siehe `docs/servicekosten.md`.
 - **Hosting in Deutschland.**
 - **Design:** ausschließlich Google Material 3 mit M3 Expressive, siehe `CLAUDE.md`.

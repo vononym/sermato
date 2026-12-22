@@ -4,7 +4,7 @@
 
 - Maßgeblich ist https://m3.material.io. Keine anderen Designsysteme oder UI-Bibliotheken mit eigenem Stil (z. B. Bootstrap, Tailwind-Themes, shadcn).
 - Nur Komponenten, die Material 3 kennt. Fehlt etwas, wird es aus Material-3-Komponenten zusammengesetzt.
-- Farben nur über Farbrollen (`--md-sys-color-*`), erzeugt mit Googles `material-color-utilities` aus drei Ausgangsfarben (Primär, Sekundär, Tertiär) des Konto-Designs, siehe `docs/konto-design.md`. Keine freien Farbwerte in Komponenten.
+- Farben nur über Farbrollen (`--md-sys-color-*`), erzeugt mit Googles `material-color-utilities` aus drei Ausgangsfarben (Primär, Sekundär, Tertiär) des Konto-Designs, siehe `docs/konten.md`. Keine freien Farbwerte in Komponenten.
 - Standard ist die SerMaTo-Marke: Tomatenrot `#FF3B30`, Blattgrün `#7CC242`, Navy `#0B0F1A`, Hellgrau `#F5F7FA`, Weiß. Nur für sie sind die Rollenwerte fest hinterlegt (`MARKE`), jedes Paar aus Fläche und Text hat mindestens 4,5:1 Kontrast. Tomatenrot ist Akzent, nie Fehlerfarbe.
 - Logo: `prototyp/logo.png`, nicht verändern. Auf dunklem Grund steht es auf einer hellgrauen Fläche.
 - Icons, die einem Objekt zugewiesen sind, erscheinen immer in der Icon-Farbe des Kontos (`--i-<konto>`), Flächen und Text dazu in `--c-<konto>` und `--o-<konto>`.
@@ -33,6 +33,23 @@
 - KI-Antworten nie ungeprüft übernehmen: `pruefen()` lässt nur Services zu, für die die Person ein gültiges SLA hat. Die KI bekommt auch nur diese genannt.
 - Das Portal muss ohne KI funktionieren. Vor dem Absenden bestätigt immer ein Mensch.
 - Keine internen Begriffe (SLA, Bereitstellung, Umlage) in Texten für Mitarbeitende, Namen von SLAs ausgenommen.
+
+## Konten
+
+- Zwei Ebenen: Organisationskonto (`S.co`, in Texten „Organisation“, nicht „Unternehmen“) und Support-Konten, siehe `docs/konten.md`.
+- Jede neue Einstellung klärt: nur Organisation, geerbt oder je Konto. Leerer Wert heißt geerbt, geerbte Werte nie kopieren.
+- Im Portal gilt das Portal-Design (`PO`), im Arbeitsbereich die Farben des Kontos (`cols3`).
+
+## Workflows
+
+- Regeln stehen in `docs/workflows.md`, die Logik nur in `prototyp/workflow-logik.js`.
+- Neue Objekte bekommen einen Eintrag in `O` und ihre Auslöser in `AUS` in `prototyp/workflow.js`.
+- Tickets und Vorgänge speichern ihre Schritte fest. Niemand genehmigt seinen eigenen Vorgang.
+
+## Wissen
+
+- Regeln stehen in `docs/wissen.md`, die Logik nur in `prototyp/wissen-logik.js`.
+- Nur der Knowledge Manager des Service schaltet produktiv.
 
 ## Formulare
 

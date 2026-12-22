@@ -6,7 +6,8 @@ Eigene Oberfläche für alle Mitarbeitenden. Experten und Admins erreichen sie �
 
 1. Die Person beschreibt ihr Anliegen in eigenen Worten. Beim Tippen erscheinen schon passende Services.
 2. SerMaTo stellt die Liste der Services zusammen, für die sie ein gültiges SLA hat. Nur diese Liste, die Titel der Anleitungen und der eingegebene Text gehen an die KI. Name, Tickets und nicht freigegebene Services gehen nicht mit.
-3. Die KI liefert Störung oder Anfrage, Service, Alternativen, Titel, Beschreibung und eine passende Anleitung. Bei Anfragen wählt sie auch die Vorlage und füllt Formularfelder vor, deren Wert eindeutig im Text steht. Vertrauliche Felder bekommt sie nicht genannt.
+3. Kennt SerMaTo Geräte oder Räume zur Bereitstellung, die für das Portal freigegeben sind, gehen auch deren Namen mit.
+4. Die KI liefert Störung oder Anfrage, Service, Alternativen, Titel, Beschreibung und eine passende Anleitung. Bei Anfragen wählt sie auch die Vorlage und füllt Formularfelder vor, deren Wert eindeutig im Text steht. Vertrauliche Felder bekommt sie nicht genannt.
 4. `pruefen()` verwirft alles, was nicht zur Liste gehört. Bei Fehlern, Zeitüberschreitung oder ohne KI übernimmt die Schnellsuche in `prototyp/portal-suche.js`.
 5. Die Person sieht den Vorschlag mit der zugesagten Zeit aus ihrem SLA, kann alles ändern und sendet selbst ab.
 6. Ist die Störung schon bekannt, bietet das Portal „Betrifft mich auch“ an, statt ein zweites Ticket anzulegen. Wer sich anschließt, sieht den Stand, aber nicht die Beschreibung der anderen Person.
@@ -27,6 +28,11 @@ Favoriten sind persönliche Einstellungen und stehen nicht im Audittrail.
 ## Vor dem Echtbetrieb
 
 - **KI und Hosting:** Der Prototyp fragt Claude über das Konto der Person, die ihn öffnet. Für das Produkt braucht es ein Modell, dessen Betrieb zur Zusage „Hosting in Deutschland“ passt, dazu Auftragsverarbeitung und Information der Mitarbeitenden.
-- Suchwörter und Anleitungen gehören in den Servicekatalog, damit Service Owner sie pflegen. Im Prototyp stehen sie im Code.
+- Suchwörter der Services gehören in den Servicekatalog. Im Prototyp stehen sie im Code.
 - Auswertung, wie oft Vorschläge übernommen oder geändert werden
 - Benachrichtigungen per E-Mail oder Chat, Spracheingabe, Fotos anhängen
+
+## Bereiche und Wissen
+
+- Jedes Support-Konto hat einen eigenen Portalbereich, auf Wunsch mit eigenem Design, siehe `konten.md`. Findet die Suche dort nichts, geht es mit einem Klick in allen Bereichen weiter.
+- Anleitungen sind produktive Knowledge-Artikel, siehe `wissen.md`. Hilft eine nicht, steht das in der Meldung.
