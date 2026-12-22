@@ -6,7 +6,7 @@
   const FRAGEN = 3, tage = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5), plus = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 
   /* ---- Zielgruppen ---- p: {id, a, g, ort, t:[], zr:[Zugriffsrollen], sr:[Servicerollen], svc:[], bst:[], ang:[]} */
-  const FELD = { person: 'id', gruppe: 'g', konto: 'a', ort: 'ort', team: 't', rolle: 'zr', srolle: 'sr', svc: 'svc', bst: 'bst', ang: 'ang' };
+  const FELD = { person: 'id', gruppe: 'g', konto: 'a', ort: 'ort', geb: 'geb', team: 't', rolle: 'zr', srolle: 'sr', svc: 'svc', bst: 'bst', ang: 'ang' };
   const trifft = (p, z) => z.k === 'alle' || !!z.w && !!FELD[z.k] && [].concat(p[FELD[z.k]] ?? []).includes(z.w);
   /* Einmalige Regeln gelten nur für die Personen, die beim Anlegen dazugehörten */
   const giltFuer = (r, p, heute) => !!r.an && r.ab <= heute && (r.dyn ? r.ziele.some(z => trifft(p, z)) : r.fest.includes(p.id));
