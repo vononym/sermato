@@ -15,6 +15,13 @@ Alle vier haben einen eigenen, vollständigen Namen. Den Namen des SLA schlägt 
 
 Ein Service hat beliebig viele Bereitstellungen und Serviceangebote. Ein SLA gehört zu genau einer Bereitstellung und einem Serviceangebot.
 
+## Servicekategorien
+
+- Kategorien stehen vor den Services und haben höchstens zwei Stufen, z. B. Infrastruktur › Drucken.
+- Jeder Service gehört zu genau einer Kategorie der ersten oder zweiten Stufe. So zählt er in Auswertungen nur einmal. Soll ein Service unter weiteren Begriffen auffindbar sein, lösen das später Suchbegriffe, nicht eine zweite Kategorie.
+- Der Admin legt Kategorien an, benennt sie um und löscht leere. Den Service ordnet der verantwortliche Bereich zu.
+- „Servicekategorie“ ist nicht „Ticketart“ (Serviceanfrage, Störung).
+
 ## Regeln
 
 1. Konsumenten sehen nie den Service selbst, nur Bereitstellungen mit aktivem SLA für ihre Gruppe.

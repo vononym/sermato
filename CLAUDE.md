@@ -15,6 +15,7 @@
 
 - Der Servicekatalog ist der Kern des Datenmodells, siehe `docs/servicekatalog.md`. Jedes Ticket gehört zu Service, Bereitstellung und SLA.
 - Begriffe einheitlich verwenden: Service, Servicebereitstellung (kurz Bereitstellung, nicht „Instanz“), Serviceangebot, SLA. Musterbeispiel: Netzwerkdruck, Netzwerkdruck Hamburg, Premium Netzwerkdruck, Premium Netzwerkdruck in Hamburg für VIPs.
+- Jeder Service gehört zu genau einer Servicekategorie, höchstens zwei Stufen. „Kategorie“ meint immer die Servicekategorie, Serviceanfrage und Störung sind Ticketarten.
 - Konsumenten sehen nur Bereitstellungen mit aktivem SLA.
 
 ## Audittrail
