@@ -1,5 +1,5 @@
 /* Logik für Organisationen (Service Provider). Keine Oberfläche, kein Speicher.
-   Organisation: {id, name, up: übergeordnete oder '', acc: 'co' = Organisationskonto oder Konto-ID, wurzel: 1 = das eigene Unternehmen, d: {konto: eigene Angaben}} */
+   Organisation: {id, name, up: übergeordnete oder '', acc: 'co' = Organisationskonto oder Konto-ID, wurzel: 1 = das eigene Unternehmen, d: {konto: eigene Angaben}}. Personen verweisen mit usr.org auf genau eine Organisation. */
 (function (root) {
   const RECHT = new Set('gmbh ag se kg kgaa ug ohg gbr mbh ev eg co cokg gmbhcokg inc ltd llc llp plc corp sa sas sarl srl spa bv nv oy ab as aps holding gruppe group und the'.split(' '));
   const kern = n => String(n).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/e\.\s?v\./g, ' ev ').replace(/&/g, ' und ').replace(/\./g, '').split(/[^a-z0-9]+/).filter(Boolean);
