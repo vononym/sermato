@@ -11,6 +11,12 @@
 - Google liefert die Expressive-API als `MaterialExpressiveTheme` in Jetpack Compose (Android). Für das Web gibt es davon keine offizielle Fassung; im Web werden die Vorgaben als CSS-Tokens und eigene Komponenten umgesetzt. Referenz für Größen und Verhalten ist Compose Material3.
 - Bei `prefers-reduced-motion` entfallen Bewegungen.
 
+## Audittrail
+
+- Jede neue Funktion, die etwas ändert, schreibt ein Ereignis in den Audittrail. Felder und Regeln stehen in `docs/audittrail.md`.
+- Ereignisse werden nur angehängt, nie geändert.
+- Prozessauswertungen werden nur aus dem Audittrail berechnet und zeigen Bereiche, keine einzelnen Personen.
+
 ## Sprache
 
 Oberfläche und Dokumentation auf Deutsch, Anrede „du“.

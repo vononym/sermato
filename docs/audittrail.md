@@ -1,0 +1,46 @@
+# Audittrail und Process Mining
+
+Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Prozessauswertung wird daraus berechnet.
+
+## Regeln
+
+1. **Lückenlos:** Jede Änderung an Tickets, Schritten, Services, Konten und Rechten schreibt ein Ereignis, in derselben Datenbanktransaktion wie die Änderung selbst. Das gilt auch für automatische Vorgänge und Schnittstellen.
+2. **Nur anhängen:** Ereignisse werden nie geändert oder überschrieben, auch nicht durch Admins. Korrekturen sind neue Ereignisse. Eine Prüfsummenkette macht Manipulation erkennbar.
+3. **Genaue Zeiten:** Zeitstempel vergibt der Server in UTC mit Millisekunden.
+4. **Zugriff:** Audittrail und Process-Mining-Dashboard sieht nur die Rolle Admin, und nur für den eigenen Mandanten. Auch Einsicht und Export werden protokolliert.
+
+## Felder je Ereignis
+
+| Feld | Inhalt |
+| --- | --- |
+| `ereignis_nr` | fortlaufend je Mandant |
+| `zeitpunkt` | Serverzeit |
+| `ticket` | Fall-ID für das Process Mining |
+| `kategorie` | z. B. Serviceanfrage, Störung |
+| `service` | betroffener Service |
+| `aktivitaet` | fester Wert aus der Liste unten |
+| `schritt` | Name des Schritts |
+| `bereich` | Konto, das handelt oder zuständig ist |
+| `ausgeloest_von` | Person, System oder Schnittstelle |
+| `wert_alt`, `wert_neu` | Änderung im Detail |
+
+## Aktivitäten
+
+Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt.
+
+„Freigegeben“ und „begonnen“ sind getrennt, damit Wartezeit und Bearbeitungszeit unterscheidbar sind.
+
+## Dashboard
+
+- Ablaufgrafik je Kategorie und Service, umschaltbar zwischen Häufigkeit und Dauer, mit einstellbarem Detailgrad
+- Varianten, Durchlaufzeit (Median), Pünktlichkeit, Umwege, Warte- und Bearbeitungszeit je Schritt
+- Weg von der Auswertung bis zum einzelnen Ereignis
+- Export als CSV für andere Process-Mining-Werkzeuge
+
+## Datenschutz
+
+Auswertungen zeigen Bereiche, keine einzelnen Personen. Vor dem Echtbetrieb zu klären: Aufbewahrungsfristen, Pseudonymisierung und Löschung personenbezogener Daten trotz unveränderlichem Protokoll sowie die Mitbestimmung des Betriebsrats beim Kunden.
+
+## Stand im Prototyp
+
+Das Dashboard rechnet mit einer erzeugten Beispielhistorie und den Eingaben im Prototyp. Noch nicht enthalten: Speicherung auf einem Server, Prüfsummenkette, echte Rechteprüfung, Protokollierung von Einsicht und Export.
