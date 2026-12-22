@@ -4,7 +4,7 @@
 self.SprachModul = app => {
   const { $, esc, ico, opt, draw, say, ev, ich, gadm, admE, scope, A, V, BS, views, act, sub } = app, S = () => app.S(), D = self.SprachTexte, dlg = app.dlg;
   Object.assign(app.TY, { ueb: 'Übersetzung geändert', begr: 'Begriff geändert' });
-  const LG = { de: 'Deutsch', en: 'English', fr: 'Français' }, LO = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR' }, sp = () => { const u = ich(); return [u.spr, A(u.a)?.spr, S().co.spr, 'de'].find(x => LG[x]); };
+  const LG = { de: 'Deutsch', en: 'English', fr: 'Français' }, LO = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR' }, von = u => [u.spr, A(u.a)?.spr, S().co.spr, 'de'].find(x => LG[x]), sp = () => { const u = ich(); return [u.spr, A(u.a)?.spr, S().co.spr, 'de'].find(x => LG[x]); };
 
   /* ---- Alle Inhalte, die Menschen eingetragen haben ---- */
   const inhalte = () => { const m = new Map(), s = S(), p = (t, acc = '', ki = 1, adm = 1) => { t = String(t ?? '').trim(); if (/\p{L}{2}/u.test(t) && !m.has(t)) m.set(t, { acc, ki, adm }); }, teile = (l, a) => l.forEach(x => p(x.t, a));
@@ -12,9 +12,9 @@ self.SprachModul = app => {
     const ac = x => V(x.svc)?.acc || ''; s.bst.forEach(b => p(b.name, ac(b))); s.ang.forEach(o => { p(o.name, ac(o)); p(o.inc, ac(o)); p(o.hrs, ac(o)); }); s.sla.forEach(l => p(l.name, ac(l))); s.ci?.forEach(c => p(c.ort, V(BS(c.bst[0])?.svc)?.acc));
     /* Texte aus Tickets tauchen nie in der Verwaltung der Übersetzungen auf */
     s.req.forEach(r => { const a = ac(r); r.parts.forEach(y => p(y.t, a)); [r.t, r.note, r.abg?.x, ...r.log.map(l => l.x)].forEach(x => p(x, a, 1, 0)); r.form?.felder.forEach(f => { p(f.l, a); [].concat(f.v ?? []).forEach(v => p(v, a, f.vt ? 0 : 1, 0)); }); }); s.vg?.forEach(v => { p(v.t, v.acc); teile(v.parts, v.acc); v.log.forEach(l => p(l.x, v.acc)); });
-    s.wa?.forEach(a => { const c = ac(a); [a.live, a.ent].forEach(x => { if (x) { p(x.i.titel, c); p(x.i.kurz, c); p(x.i.worte, c); x.i.schritte.forEach(y => p(y, c)); } }); a.hist.forEach(h => p(h.note, c)); }); Object.values(s.wp || {}).forEach(x => x.schritte.forEach(y => p(y.name)));
+    s.wa?.forEach(a => { const c = ac(a); [a.live, a.ent, ...a.vers || []].forEach(x => { if (x) { p(x.i.worte, c); app.WM.inhaltT(x.i).forEach(y => p(y, c)); } }); a.hist.forEach(h => p(h.note, c)); }); Object.values(s.wp || {}).forEach(x => x.schritte.forEach(y => p(y.name)));
     s.forms?.forEach(f => { p(f.name, f.acc); f.felder.forEach(x => { p(x.l, f.acc); p(x.h, f.acc); (x.opt || []).forEach(o => p(o, f.acc)); }); }); s.vor?.forEach(v => { p(v.name, ac(v)); p(v.d, ac(v)); }); s.wf?.forEach(w => { p(w.name, w.acc === 'co' ? '' : w.acc); w.schritte.forEach(x => p(x.name, w.acc === 'co' ? '' : w.acc)); });
-    s.cm?.forEach(c => { const a = ac(c); p(c.name, a, 0); c.items?.forEach(i => { p(i.name, a, 0); p(i.note, a, 0); }); }); s.av?.forEach(v => p(v.name)); s.wv?.forEach(w => p(w.x, '', 0)); return m; };
+    s.cm?.forEach(c => { const a = ac(c); p(c.name, a, 0); c.items?.forEach(i => { p(i.name, a, 0); p(i.note, a, 0); }); }); s.av?.forEach(v => p(v.name)); s.wart?.forEach(w => { if (!w.std) { p(w.name); p(w.d); } w.felder.forEach(f => p(f)); }); s.wl?.forEach(l => { const a = V(l.svc)?.acc || ''; p(l.titel, a); p(l.text, a); }); s.wfb?.forEach(f => p(f.x, '', 1, 0)); s.ws?.forEach(x => p(x.q, '', 0)); app.PUM().inhalte().forEach(i => app.WM.inhaltT(i).forEach(t => p(t))); s.wv?.forEach(w => p(w.x, '', 0)); return m; };
   let reg = new Map(), namen = new Set(); const neuReg = () => { reg = inhalte(); namen = new Set([...S().usr.map(u => u.n), ...S().usr.map(u => u.n.split(' ')[0]), ...(S().ci || []).map(c => c.name), S().co.name, ...(S().org || []).map(o => o.name)]); };
 
   /* ---- Übersetzen ---- */
@@ -68,8 +68,9 @@ self.SprachModul = app => {
     ebneu: () => { const f = $('#dlg form'), t = f._t, l = f._l, n = $('#eb-t').value.trim(), o = fertig(t, l); if (!darf(t)) return; if (n && (t.split('{}').length !== n.split(/\{\d?\}/).length)) { $('#derr').textContent = 'Die Zahl der Platzhalter {} muss gleich bleiben.'; return false; } const z = ((S().eb ??= {})[l] ??= {}); if (n) z[t] = n; else delete z[t]; if (t.includes('{}')) { D.t[t] = [...D.t[t]]; } ev(null, 'ueb', { a: reg.get(t)?.acc || '', x: `${LG[l]}: ${t.slice(0, 80)}`, o: o || 'keine', v: n || 'mitgeliefert' }); leeren(); draw(); say('Übersetzung ist gespeichert.'); },
     begr: l => { if (!gadm()) return; const z = {}; let n = 0; Object.entries(D.begriffe).forEach(([d, w], i) => { const e = [0, 1].map(k => $(`#bg-${i}-${k}`).value.trim()), alt = S().bg?.[l]?.[d] || w[l]; if (e.join('|') !== w[l].join('|')) z[d] = e; if (e.join('|') !== alt.join('|')) { n++; ev(null, 'begr', { x: `${LG[l]}: ${d}`, o: alt.join(', '), v: e.join(', ') }); } }); (S().bg ??= {})[l] = z; leeren(); draw(); say(n ? 'Begriffe sind gespeichert.' : 'Es gab nichts zu ändern.'); }
   });
-  const ein = (t, fest) => { if (t.id === 'ebq') { if (fest) return true; sq = t.value; $('#ebl').innerHTML = treffer(); return true; } if (t.classList.contains('bgi')) return true; if (t.id === 'zsl') { if (fest) { zl = t.value; draw(); $('#zsl').focus(); } return true; } if (t.id === 'spw') { if (fest && LG[t.value]) { ich().spr = t.value; ev(null, 'design', { a: ich().a, x: `${ich().n}, Sprache`, v: LG[t.value] }); aus = 0; leeren(); draw(); alles(); app.save(); $('#spw').focus(); } return true; } return false; };
-  const wahl = () => { const e = $('#spw'); if (e) e.value = sp(); };
+  const ein = (t, fest) => { if (t.id === 'ebq') { if (fest) return true; sq = t.value; $('#ebl').innerHTML = treffer(); return true; } if (t.classList.contains('bgi')) return true; if (t.id === 'zsl') { if (fest) { zl = t.value; draw(); $('#zsl').focus(); } return true; } if (t.id === 'spw') { if (fest) { if (LG[t.value]) ich().spr = t.value; else delete ich().spr; ev(null, 'design', { a: ich().a, x: `${ich().n}, Sprache`, v: LG[t.value] || 'geerbt' }); aus = 0; leeren(); draw(); alles(); app.save(); $('#spw').focus(); } return true; } return false; };
+  /* Vererbung: Organisation (Konfigurationssprache) → Konto → Person. Leer heißt geerbt. */
+  const auswahl = () => { const u = ich(), a = A(u.a), e = von({ a: u.a }); return `<option value="">${a ? 'Wie Konto' : 'Wie Organisation'} (${{ de: 'Deutsch', en: 'Englisch', fr: 'Französisch' }[e]})</option>${Object.entries(LG).map(([k, n]) => `<option value="${k}" lang="${k}" data-nt ${u.spr === k ? 'selected' : ''}>${n}</option>`).join('')}`; };
   const start = () => { for (const o of [S().co, ...S().acc]) if (o.spr && !LG[o.spr]) o.spr = ''; S().co.spr ||= 'de'; };
-  return { start, sp, T, vorher, nachher, alles, wahl, ein, merke, LG };
+  return { start, sp, T, vorher, nachher, alles, auswahl, von, ein, merke, LG };
 };

@@ -74,6 +74,6 @@ ${JSON.stringify(String(text).slice(0, 1000))}`;
     if (heute && std >= von && std < bis) return { auf: true, bis };
     return { auf: false, von, wann: heute && std < von ? 'heute' : (wt < bisTag || wt === 7) ? 'morgen' : 'am Montag' };
   }
-  const api = { worte, trifft, suche, absicht, lokal, auftrag, pruefen, titel, offen };
+  const api = { STOPP, worte, trifft, suche, absicht, lokal, auftrag, pruefen, titel, offen };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PortalSuche = api;
 })(typeof self !== 'undefined' ? self : this);
