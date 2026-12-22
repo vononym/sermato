@@ -8,10 +8,11 @@ self.KostenModul = app => {
   const kats = () => ({ ...T.kat, ...Object.fromEntries(S().ccat.map(c => [c.id, c.name])) }), pers = id => S().usr.find(u => u.id === id)?.n || '', tag = d => d ? d.split('-').reverse().join('.') : '';
 
   /* Rechte: Service Owner bearbeitet, Kontoadmin und Globaler Admin prüfen, Leser sehen ohne Personaldetails */
-  const owner = s => s.r.owner === ich().n, prueft = s => gadm() || !!(ich().ka && ich().a === s.acc), voll = s => owner(s) || prueft(s), sieht = (s, m) => voll(s) || !!m?.readers.includes(ich().id);
+  const owner = s => app.hat(s, 'owner'), prueft = s => gadm() || app.adm() && ich().a === s.acc, voll = s => owner(s) || prueft(s), sieht = (s, m) => voll(s) || !!m?.readers.includes(ich().id);
   const darf = m => m.st === 'entwurf' && owner(V(m.svc)), offenFuerMich = () => S().cm.filter(m => m.st === 'entwurf').flatMap(m => FR.filter(f => m.q[f.id]?.a === 'unbekannt' && m.q[f.id].resp === ich().id).map(f => ({ m, f })));
   const zugang = () => work() && (S().svc.some(voll) || S().cm.some(m => sieht(V(m.svc), m)) || offenFuerMich().length > 0);
-  const log = (m, t, x, o, v) => ev(null, t, { svc: m.svc, a: V(m.svc).acc, x: `${m.name}, Version ${m.ver}${x ? ', ' + x : ''}`, o, v });
+  const vertr = (m, t) => { const s = V(m.svc), f = /^km(ok|no|arch)$/.test(t) ? app.vka() : app.vfuer(s, 'owner'); return f ? { w: `${app.who()}, in Vertretung für ${f}` } : {}; };
+  const log = (m, t, x, o, v) => ev(null, t, { ...vertr(m, t), svc: m.svc, a: V(m.svc).acc, x: `${m.name}, Version ${m.ver}${x ? ', ' + x : ''}`, o, v });
 
   const geld = (x, m, d = 0) => K.leer(x) ? 'unbekannt' : x.toLocaleString('de-DE', { style: 'currency', currency: m.cur, minimumFractionDigits: d, maximumFractionDigits: d }), zahl = x => K.leer(x) ? '' : (+x).toLocaleString('de-DE', { maximumFractionDigits: 4, useGrouping: false }), pz = x => x === null || x === undefined ? 'offen' : x.toLocaleString('de-DE') + ' %';
   const einh = m => m.unit === 'eigen' ? m.unitx || T.einheit.eigen : T.einheit[m.unit], freigabe = (svc, tagx = heute()) => S().cm.filter(m => m.svc === svc && m.st === 'freigegeben' && m.scn === 'basis' && (!m.to || m.to >= tagx)).sort((a, b) => (a.from <= tagx ? 0 : 1) - (b.from <= tagx ? 0 : 1) || b.ver - a.ver)[0] || null;
@@ -238,5 +239,6 @@ ${f('meth', { w: 1, opts: ent(T.meth) })}${b === 'prozent' ? f('pct') : b === 'b
   /* Kurzfassung auf der Serviceseite, nur für Berechtigte */
   const kopf = s => { const t = reiter(s, 0), m = freigabe(s.id); if (!t) return ''; if (!m || !sieht(s, m)) return t; const x = m.snap; return `${t}<div class="strip" style="position:static"><div><b>${geld(x.jahr, m)}</b>${T.kpi.jahr}</div><div><b>${geld(x.monat, m)}</b>${T.kpi.monat}</div><div><b>${geld(x.jeEinheit, m, 2)}</b>je ${esc(einh(m))} ${T.jeTakt[m.freq]}</div><div><b>${pz(x.sicherheit)}</b>${T.kpi.sicherheit}</div></div><p class="fz">Freigegebenes Kostenmodell, Version ${m.ver}, gültig ${tag(m.from)} bis ${tag(m.to)}. Letzte Prüfung ${tag(m.last)}, nächste ${tag(m.next) || 'offen'}.${K.leer(m.price) ? '' : ` Festgelegter Verrechnungspreis: ${geld(+m.price, m, 2)}.`}${m.demo ? ' ' + T.beispiel + '.' : ''}</p>`; };
   const beiObjekt = (k, id, s) => { const m = S().cm.find(x => x.st === 'freigegeben' && x[k] === id && x.to >= heute()); return m && sieht(s, m) && m.snap.jeEinheit !== null ? `<p class="bm">Kosten: ${geld(m.snap.jeEinheit, m, 2)} je ${esc(einh(m))} ${T.jeTakt[m.freq]}</p>` : ''; };
-  return { start, zugang, kopf, beiObjekt, ein };
+  const fokus = () => [...S().cm.filter(m => m.st === 'pruefung' && m.sub !== ich().id && prueft(V(m.svc))).map(m => { const echt = S().usr.filter(u => u.ka && u.a === V(m.svc).acc), z = echt.includes(ich()) || gadm() && !echt.length ? { zu: 'ich' } : app.vka() ? { zu: 'vertr', fuer: app.vka() } : null; return z && { ...z, id: m.id, art: 'kosten', titel: `${m.name}, Version ${m.ver}`, sub: 'Kostenmodell prüfen', seite: 'kosten-' + m.id }; }).filter(Boolean), ...offenFuerMich().map(({ m, f }) => ({ zu: 'ich', id: m.id + f.id, art: 'kosten', titel: f.text, sub: `Frage zu ${m.name}`, seite: 'kosten-' + m.id }))];
+  return { fokus, start, zugang, kopf, beiObjekt, ein };
 };

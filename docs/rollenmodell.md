@@ -29,6 +29,8 @@ Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Se
 
 Rechte addieren sich: Ein Kontoadmin, der auch Experte ist, darf beides.
 
+Vertretungen, auch für Kontoadmin und Konto-Designer, stehen in `fokus.md`.
+
 ## Regeln
 
 1. **Experte wird man automatisch**, nicht durch Zuweisung (Ausnahme: Konto-Designer ernennt der Admin): über ein Team, das bei einem Service Support oder First Level ist, oder über eine persönliche Servicerolle. Entfällt die letzte Beteiligung, entfällt die Rolle.

@@ -40,6 +40,13 @@
 - Jede neue Einstellung klärt: nur Organisation, geerbt oder je Konto. Leerer Wert heißt geerbt, geerbte Werte nie kopieren.
 - Im Portal gilt das Portal-Design (`PO`), im Arbeitsbereich die Farben des Kontos (`cols3`).
 
+## Fokus und Vertretung
+
+- Regeln stehen in `docs/fokus.md`, die Logik nur in `prototyp/fokus-logik.js`.
+- Die Arbeitsliste heißt **Fokus**, nie Inbox oder Tickets. Neue Arten von Arbeit liefern ihre Einträge an `liste()` in `prototyp/fokus.js`.
+- Servicerollen nie direkt vergleichen: `hat(s, rolle)` prüft Rolle und Vertretung, `inhaber()` liefert Personen, `rolle(s, bst, k)` das Team samt Überschreibung der Bereitstellung.
+- `admE()` ist der echte Kontoadmin, `adm()` auch die Vertretung. Rechte vergeben darf nur `admE()`.
+
 ## Flows
 
 - Regeln stehen in `docs/flows.md`, die Logik nur in `prototyp/workflow-logik.js`.
@@ -49,7 +56,7 @@
 ## Wissen
 
 - Regeln stehen in `docs/wissen.md`, die Logik nur in `prototyp/wissen-logik.js`.
-- Nur der Knowledge Manager des Service schaltet produktiv.
+- Nur ein Knowledge Manager des Service schaltet produktiv, es kann mehrere geben.
 
 ## Formulare
 

@@ -12,6 +12,7 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 - **Organisation und Support-Konten:** Die Organisation gibt Grundeinstellungen vor, darunter hat jeder Bereich ein eigenes Konto, siehe `docs/konten.md`.
 - **Einfache Rechte:** Mitarbeiter, Experten und zwei Arten von Admins, siehe `docs/rollenmodell.md`.
 - **Eigenes Gesicht:** Jedes Support-Konto kann ein eigenes Design und Portal-Design haben, siehe `docs/konten.md`.
+- **Fokus:** Eine Arbeitsliste für alles, was zu tun ist, mit Vertretungen, siehe `docs/fokus.md`.
 - **Zusammenarbeit:** Mehrere Bereiche arbeiten an derselben Anfrage.
 - **Nachvollziehbar:** Ein lückenloser Audittrail ermöglicht FlowIQ, das Process Mining von SerMaTo, siehe `docs/audittrail.md`.
 - **Passende Formulare:** Je nach Service erscheinen Zusatzfelder im Ticket, siehe `docs/formulare.md`.

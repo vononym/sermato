@@ -35,6 +35,8 @@ Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegebe
 
 Dazu kommen Ereignisse für Knowledge-Artikel, CIs, Redaktions-Flow, Flows, Genehmigungen und Vorgänge, siehe `wissen.md` und `flows.md`. Eine abgelehnte Genehmigung zählt in FlowIQ als Abweichung, Vorgänge zählen dort noch nicht mit.
 
+Handelt jemand in Vertretung, steht in `ausgeloest_von` auch der Name der vertretenen Person, siehe `fokus.md`.
+
 ## FlowIQ, das Process-Mining-Modul
 
 - Flow-Grafik je Ticketart, Servicekategorie und Service, Beschriftung der Verbinder umschaltbar zwischen Anzahl, Prozent, Dauer und Kosten, mit einstellbarem Detailgrad

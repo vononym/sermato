@@ -40,6 +40,8 @@ Jeder Service hat mindestens eine Anfragevorlage. Sie legt fest, was angefragt w
 
 ## Servicerollen
 
+First Level Team und Support Team lassen sich je Servicebereitstellung überschreiben, sonst gilt das Team des Service. Laufende Tickets behalten ihr Team.
+
 | Rolle | Besetzt mit |
 | --- | --- |
 | Service Owner | Person |
@@ -48,7 +50,7 @@ Jeder Service hat mindestens eine Anfragevorlage. Sie legt fest, was angefragt w
 | Problem Manager | Person |
 | Change Manager | Person |
 | Release Manager | Person |
-| Knowledge Manager | Person, schaltet Knowledge-Artikel produktiv, siehe `wissen.md` |
+| Knowledge Manager | eine oder mehrere Personen, schalten Knowledge-Artikel produktiv, siehe `wissen.md` |
 
 Weitere Rollen ergänzt der Globale Admin, ohne dass Code geändert wird.
 

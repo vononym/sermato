@@ -15,7 +15,7 @@ Entwurf → Prüfschritte → produktiv schalten.
 
 1. Jeder Experte kann vorschlagen, auch direkt aus einem Ticket.
 2. Prüfschritte sind frei einstellbar: Name, wer prüft, Vier-Augen-Prinzip. Der Flow steht bei der Organisation, ein Konto kann einen eigenen haben.
-3. Produktiv schaltet nur der **Knowledge Manager** des Service. Das ist fest. Ob er Prüfschritte überspringen darf, ist einstellbar.
+3. Produktiv schaltet nur ein **Knowledge Manager** des Service. Es kann mehrere geben, einer genügt. Das ist fest. Ob er Prüfschritte überspringen darf, ist einstellbar.
 4. Eine neue Fassung ersetzt die produktive erst, wenn sie freigegeben ist.
 5. Nach einer einstellbaren Zahl von Monaten steht der Artikel zur erneuten Prüfung an.
 6. Laufende Artikel behalten den Weg, mit dem sie eingereicht wurden.

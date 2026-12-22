@@ -9,6 +9,7 @@
 | --- | --- | --- |
 | Name, Owner, Icon und Icon-Farbe | eigene | eigene |
 | Sprache, Zeitzone, Währung | Vorgabe | erbt oder eigener Wert, je Feld |
+| Vertretung durch Personen, durch Teams | nur hier | nein |
 | Farben im Arbeitsbereich | Vorgabe | erbt oder eigene |
 | Portal-Design | Vorgabe | erbt oder eigenes, im Ganzen |
 | Redaktions-Flow | Vorgabe | erbt oder eigener |
