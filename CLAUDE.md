@@ -18,6 +18,11 @@
 - Jeder Service gehört zu genau einer Servicekategorie, höchstens zwei Stufen. „Kategorie“ meint immer die Servicekategorie, Serviceanfrage und Störung sind Ticketarten.
 - Konsumenten sehen nur Bereitstellungen mit aktivem SLA.
 
+## Rollenmodell
+
+- Zugriffsrollen (was jemand darf) stehen in `docs/rollenmodell.md`: Mitarbeiter, Experte, Admin mit Kontoadmin und Globalem Admin. Servicerollen (wer für einen Service zuständig ist) stehen in `docs/servicekatalog.md`. Beides nie vermischen.
+- Jede neue Funktion legt fest, welche Zugriffsrolle sie nutzen darf. Rechte werden auf dem Server geprüft, nicht nur in der Oberfläche.
+
 ## Audittrail
 
 - Jede neue Funktion, die etwas ändert, schreibt ein Ereignis in den Audittrail. Felder und Regeln stehen in `docs/audittrail.md`.

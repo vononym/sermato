@@ -1,0 +1,38 @@
+# Rollenmodell
+
+Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Servicerollen wie Service Owner sagen dagegen, wer für einen Service zuständig ist, siehe `servicekatalog.md`.
+
+- **Mitarbeiter:** alle im Unternehmen
+  - **Experte:** wer an mindestens einer Serviceerbringung beteiligt ist
+  - **Admin**
+    - **Kontoadmin:** verwaltet das eigene Konto
+    - **Globaler Admin:** verwaltet alles
+
+## Wer darf was
+
+| | Mitarbeiter | Experte | Kontoadmin | Globaler Admin |
+| --- | --- | --- | --- | --- |
+| Services bestellen, Störungen melden, eigene Tickets | ja | ja | ja | ja |
+| Alle Tickets sehen und bearbeiten, Bereiche dazuholen | nein | ja | ja | ja |
+| Services, Bereitstellungen, Angebote, SLAs, Servicerollen besetzen | nein | alle | eigenes Konto | alle |
+| Prozesse und Audittrail | nein | nein | Tickets mit Beteiligung des eigenen Kontos | alle |
+| Personen, Teams, Zugriffsrollen | nein | nein | eigenes Konto | alle |
+| Kostensätze | nein | nein | eigenes Konto | alle |
+| Konten, Servicekategorien, Liste der Servicerollen | nein | nein | nein | ja |
+| Globale Admins ernennen | nein | nein | nein | ja |
+
+Rechte addieren sich: Ein Kontoadmin, der auch Experte ist, darf beides.
+
+## Regeln
+
+1. **Experte wird man automatisch**, nicht durch Zuweisung: über ein Team, das bei einem Service Support oder First Level ist, oder über eine persönliche Servicerolle. Entfällt die letzte Beteiligung, entfällt die Rolle.
+2. Ein Kontoadmin gehört immer zu einem Konto.
+3. Mindestens ein Globaler Admin muss bleiben.
+4. Jede Änderung an Rechten steht im Audittrail.
+
+## Noch offen
+
+- Unterrollen für Experten
+- Experten auf eigene Services oder eigenes Konto begrenzen. Zurzeit darf jeder Experte alle Services ändern und über Servicerollen weitere Personen zu Experten machen.
+- Sensible Tickets, z. B. aus dem Personalbereich, nur für beteiligte Bereiche sichtbar machen
+- Vertretungen und Anmeldung über das Firmenkonto (Single Sign-on)

@@ -7,7 +7,7 @@ Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Prozessauswertun
 1. **Lückenlos:** Jede Änderung an Tickets, Schritten, Services, Konten und Rechten schreibt ein Ereignis, in derselben Datenbanktransaktion wie die Änderung selbst. Das gilt auch für automatische Vorgänge und Schnittstellen.
 2. **Nur anhängen:** Ereignisse werden nie geändert oder überschrieben, auch nicht durch Admins. Korrekturen sind neue Ereignisse. Eine Prüfsummenkette macht Manipulation erkennbar.
 3. **Genaue Zeiten:** Zeitstempel vergibt der Server in UTC mit Millisekunden.
-4. **Zugriff:** Audittrail und Process-Mining-Dashboard sieht nur die Rolle Admin, und nur für den eigenen Mandanten. Auch Einsicht und Export werden protokolliert.
+4. **Zugriff:** Audittrail und Process-Mining-Dashboard sehen nur Admins des eigenen Mandanten. Der Globale Admin sieht alles, der Kontoadmin die Tickets, an denen sein Konto beteiligt ist, und die Verwaltungsereignisse seines Kontos. Auch Einsicht und Export werden protokolliert.
 
 ## Felder je Ereignis
 
@@ -28,7 +28,7 @@ Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Prozessauswertun
 
 ## Aktivitäten
 
-Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt, Kostensatz geändert. Rolle ergänzt, Rolle besetzt. Bereitstellung angelegt, Serviceangebot angelegt, SLA veröffentlicht, SLA beendet. Servicekategorie angelegt, umbenannt, gelöscht, geändert.
+Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt, Kostensatz geändert. Rolle ergänzt, Rolle besetzt. Bereitstellung angelegt, Serviceangebot angelegt, SLA veröffentlicht, SLA beendet. Servicekategorie angelegt, umbenannt, gelöscht, geändert. Person angelegt, Zugriffsrechte geändert.
 
 „Freigegeben“ und „begonnen“ sind getrennt, damit Wartezeit und Bearbeitungszeit unterscheidbar sind.
 
@@ -36,7 +36,7 @@ Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegebe
 
 - Ablaufgrafik je Ticketart, Servicekategorie und Service, Beschriftung der Verbinder umschaltbar zwischen Anzahl, Prozent, Dauer und Kosten, mit einstellbarem Detailgrad
 - Varianten, Durchlaufzeit (Median), Pünktlichkeit, Umwege, Warte- und Bearbeitungszeit je Schritt
-- Kosten = Bearbeitungszeit (ohne Warten auf Antworten) × aktiver Anteil × Stundensatz des Bereichs. Sätze pflegt der Admin, Änderungen stehen im Audittrail. Später sollten gebuchte Zeiten den geschätzten Anteil ersetzen.
+- Kosten = Bearbeitungszeit (ohne Warten auf Antworten) × aktiver Anteil × Stundensatz des Bereichs. Sätze pflegt der Globale Admin, der Kontoadmin nur den eigenen, Änderungen stehen im Audittrail. Später sollten gebuchte Zeiten den geschätzten Anteil ersetzen.
 - Weg von der Auswertung bis zum einzelnen Ereignis
 - Export als CSV für andere Process-Mining-Werkzeuge
 

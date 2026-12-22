@@ -7,6 +7,7 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 - **Einfach:** Anwender wählen einen Service, den Rest regelt SerMaTo.
 - **Service im Mittelpunkt:** Der zentrale Servicekatalog ist das Herzstück, siehe `docs/servicekatalog.md`. Jede Anfrage und jede Störung gehört zu einem Service.
 - **Konten für Bereiche:** Jeder Bereich kann ein eigenes Konto mit eigenen Services und Aufgaben haben.
+- **Einfache Rechte:** Mitarbeiter, Experten und zwei Arten von Admins, siehe `docs/rollenmodell.md`.
 - **Zusammenarbeit:** Mehrere Bereiche arbeiten an derselben Anfrage.
 - **Nachvollziehbar:** Ein lückenloser Audittrail ermöglicht Process Mining, siehe `docs/audittrail.md`.
 - **Hosting in Deutschland.**

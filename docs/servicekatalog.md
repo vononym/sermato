@@ -19,7 +19,7 @@ Ein Service hat beliebig viele Bereitstellungen und Serviceangebote. Ein SLA geh
 
 - Kategorien stehen vor den Services und haben höchstens zwei Stufen, z. B. Infrastruktur › Drucken.
 - Jeder Service gehört zu genau einer Kategorie der ersten oder zweiten Stufe. So zählt er in Auswertungen nur einmal. Soll ein Service unter weiteren Begriffen auffindbar sein, lösen das später Suchbegriffe, nicht eine zweite Kategorie.
-- Der Admin legt Kategorien an, benennt sie um und löscht leere. Den Service ordnet der verantwortliche Bereich zu.
+- Der Globale Admin legt Kategorien an, benennt sie um und löscht leere. Den Service ordnen Experten zu.
 - „Servicekategorie“ ist nicht „Ticketart“ (Serviceanfrage, Störung).
 
 ## Regeln
@@ -30,9 +30,9 @@ Ein Service hat beliebig viele Bereitstellungen und Serviceangebote. Ein SLA geh
 4. Störungen nimmt das First Level Team auf, danach behebt sie das Support Team.
 5. Ein SLA lässt sich erst veröffentlichen, wenn Service Owner, Support Team und First Level Team besetzt sind.
 6. Ein beendetes SLA blendet die Bereitstellung aus. Offene Tickets laufen mit den alten Zusagen weiter.
-7. Einen Service pflegen der verantwortliche Bereich und der Admin. Andere Bereiche können ihn ansehen.
+7. Services pflegen alle Experten, der Kontoadmin des verantwortlichen Bereichs und der Globale Admin.
 
-## Rollen
+## Servicerollen
 
 | Rolle | Besetzt mit |
 | --- | --- |
@@ -43,7 +43,7 @@ Ein Service hat beliebig viele Bereitstellungen und Serviceangebote. Ein SLA geh
 | Change Manager | Person |
 | Release Manager | Person |
 
-Weitere Rollen ergänzt der Admin, ohne dass Code geändert wird.
+Weitere Rollen ergänzt der Globale Admin, ohne dass Code geändert wird.
 
 ## Noch offen
 
