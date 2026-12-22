@@ -5,6 +5,8 @@
 - Maßgeblich ist https://m3.material.io. Keine anderen Designsysteme oder UI-Bibliotheken mit eigenem Stil (z. B. Bootstrap, Tailwind-Themes, shadcn).
 - Nur Komponenten, die Material 3 kennt. Fehlt etwas, wird es aus Material-3-Komponenten zusammengesetzt.
 - Farben nur über Farbrollen (`--md-sys-color-*`), erzeugt mit Googles `material-color-utilities` aus drei Ausgangsfarben (Primär, Sekundär, Tertiär) des Konto-Designs, siehe `docs/konto-design.md`. Keine freien Farbwerte in Komponenten.
+- Standard ist die SerMaTo-Marke: Tomatenrot `#FF3B30`, Blattgrün `#7CC242`, Navy `#0B0F1A`, Hellgrau `#F5F7FA`, Weiß. Nur für sie sind die Rollenwerte fest hinterlegt (`MARKE`), jedes Paar aus Fläche und Text hat mindestens 4,5:1 Kontrast. Tomatenrot ist Akzent, nie Fehlerfarbe.
+- Logo: `prototyp/logo.png`, nicht verändern. Auf dunklem Grund steht es auf einer hellgrauen Fläche.
 - Icons, die einem Objekt zugewiesen sind, erscheinen immer in der Icon-Farbe des Kontos (`--i-<konto>`), Flächen und Text dazu in `--c-<konto>` und `--o-<konto>`.
 - Zeiten immer in der Zeitzone, Beträge in der Währung des Konto-Designs anzeigen.
 - Schrift Roboto in der Material-3-Typskala, Icons nur Material Symbols Outlined.
@@ -24,6 +26,12 @@
 
 - Zugriffsrollen (was jemand darf) stehen in `docs/rollenmodell.md`: Mitarbeiter, Experte, Admin mit Kontoadmin und Globalem Admin. Servicerollen (wer für einen Service zuständig ist) stehen in `docs/servicekatalog.md`. Beides nie vermischen.
 - Jede neue Funktion legt fest, welche Zugriffsrolle sie nutzen darf. Rechte werden auf dem Server geprüft, nicht nur in der Oberfläche.
+
+## Servicekosten
+
+- Regeln, Rechte und Datenmodell stehen in `docs/servicekosten.md`. Gerechnet wird nur in `prototyp/kosten-rechnen.js`, Texte stehen in `prototyp/kosten-texte.js`.
+- Nach jeder Änderung an der Rechenlogik: `node --test tests/*.test.js`.
+- Unbekannte Kosten nie als 0 behandeln.
 
 ## Audittrail
 

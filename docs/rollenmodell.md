@@ -4,6 +4,7 @@ Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Se
 
 - **Mitarbeiter:** alle im Unternehmen
   - **Experte:** wer an mindestens einer Serviceerbringung beteiligt ist
+    - **Service Owner:** Unterrolle, führt die Kostenmodelle der eigenen Services, siehe `servicekosten.md`
   - **Admin**
     - **Kontoadmin:** verwaltet das eigene Konto
     - **Globaler Admin:** verwaltet alles
@@ -33,7 +34,7 @@ Rechte addieren sich: Ein Kontoadmin, der auch Experte ist, darf beides.
 
 ## Noch offen
 
-- Unterrollen für Experten
+- Weitere Unterrollen für Experten
 - Experten auf eigene Services oder eigenes Konto begrenzen. Zurzeit darf jeder Experte alle Services ändern und über Servicerollen weitere Personen zu Experten machen.
 - Sensible Tickets, z. B. aus dem Personalbereich, nur für beteiligte Bereiche sichtbar machen
 - Vertretungen und Anmeldung über das Firmenkonto (Single Sign-on)

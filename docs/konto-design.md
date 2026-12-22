@@ -9,7 +9,7 @@ Zu finden unter Verwaltung › Konto-Design. Der Globale Admin pflegt das Untern
 | Zeitzone | Alle Daten, Uhrzeiten und Fälligkeiten |
 | Währung | Kostensätze und Auswertungen |
 | Icon-Farbe | Jedes Icon, das einem Objekt des Kontos zugewiesen ist |
-| Systemfarben | Vorlage „Grün, Blau, Orange“, Vorlage „Rot, Orange, Pink“ oder eigene Palette aus drei Farben |
+| Systemfarben | SerMaTo-Marke (Standard), Vorlage „Grün, Blau, Orange“, Vorlage „Rot, Orange, Pink“ oder eigene Palette aus drei Farben |
 
 ## Regeln
 
