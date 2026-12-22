@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SerMaTo Prototyp</title>
-<meta name="claude:search" content="Klickbarer Prototyp eines Service-Management-Tools in Material 3 Expressive. Man bestellt Services, meldet Störungen, wechselt zwischen Konten von Abteilungen, erledigt Teilaufgaben, holt andere Abteilungen dazu und legt neue Konten und Services an. Ähnlich: Ticketsystem, Serviceportal, Helpdesk, ESM-Tool.">
+<meta name="claude:search" content="Klickbarer Prototyp eines Service-Management-Tools in Material 3 Expressive. Man bestellt Services, meldet Störungen, wechselt zwischen Konten von Abteilungen, erledigt Teilaufgaben, deren Abhängigkeiten eingerückt dargestellt sind, holt andere Abteilungen dazu und legt neue Konten und Services an. Ähnlich: Ticketsystem, Serviceportal, Helpdesk, ESM-Tool.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block">
 <style>
@@ -90,13 +90,13 @@ h1{font-weight:700;font-size:36px;line-height:44px}h2{font-weight:500}h3{font-we
 .grp{display:inline-flex;gap:2px}.grp button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--corner-s);font:500 14px/20px Roboto,sans-serif;background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface-variant);transition:border-radius var(--spring-fast)}.grp button:first-child{border-radius:24px 8px 8px 24px}.grp button:last-child{border-radius:8px 24px 24px 8px}.grp button[aria-pressed=true]{border-radius:24px;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}.grp button:active{border-radius:4px}.grp .i{font-size:20px}
 /* Segmented List */
 .list{display:grid;gap:2px;background:none;border-radius:0;overflow:visible}.li{min-height:80px;border-radius:var(--corner-xs);background:var(--md-sys-color-surface-container);transition:border-radius var(--spring-fast)}.li+.li{border-top:0}.li:first-child{border-radius:16px 16px 4px 4px}.li:last-child{border-radius:4px 4px 16px 16px}.li:only-child,.li:hover,.li:focus-visible{border-radius:var(--corner-l)}
-.lanes{display:grid;gap:4px}.lane{padding:16px 20px;border-radius:var(--corner-s)}.lane:first-child{border-radius:28px 28px 8px 8px}.lane:last-child{border-radius:8px 8px 28px 28px}.lane:only-child{border-radius:28px}
+.lanes{display:grid;gap:4px}.lane{margin-left:calc(var(--d,0)*var(--in,40px))}.wt{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;font-weight:500}.wt .i{font-size:20px}.lane{padding:16px 20px;border-radius:var(--corner-s)}.lane:first-child{border-radius:28px 28px 8px 8px}.lane:last-child{border-radius:8px 8px 28px 28px}.lane:only-child{border-radius:28px}
 .lane input{appearance:none;color:inherit;width:18px;height:18px;margin:1px;border:2px solid currentColor;border-radius:2px;display:grid;place-items:center;transition:background-color var(--fx-fast)}.lane input:checked{background:currentColor}.lane input:checked::after{content:"";width:12px;height:7px;margin-top:-3px;border:solid var(--bgc);border-width:0 0 2px 2px;transform:rotate(-45deg) scale(.85);animation:pop var(--spring-fast)}.lane input:disabled{opacity:.6}
 /* Wavy Progress Indicator */
 .wave{display:flex;align-items:center;gap:4px;height:14px}.wave>div{height:14px;overflow:hidden;border-radius:2px}.wave svg{display:block;height:14px;width:2000px;fill:none;stroke:var(--md-sys-color-primary);stroke-width:4;animation:wave 2s linear infinite}.wave>i{flex:1;height:4px;border-radius:2px;background:var(--md-sys-color-secondary-container);position:relative}.wave>i::after{content:"";position:absolute;right:0;width:4px;height:4px;border-radius:50%;background:var(--md-sys-color-primary)}
 .nav a span:first-child{transition:background-color var(--fx-default)}.nav a[aria-current] span:first-child{animation:pop var(--spring-fast)}
 .menu{border-radius:var(--corner-l);padding:4px;display:grid;gap:2px;animation:pop var(--spring-fast);transform-origin:top right}.menu button{border-radius:var(--corner-xs)}.menu button[aria-checked=true]{border-radius:var(--corner-m)}
-@media(max-width:599px){h1{font-size:28px;line-height:36px}.nav{height:64px;padding:6px 0}.fab{height:56px;padding:0 20px 0 16px;gap:12px;font-size:16px;bottom:80px;border-radius:16px}.fab .i{font-size:24px}.snack{bottom:148px}.av[style]{width:36px;height:36px}}
+@media(max-width:599px){.lanes{--in:20px}h1{font-size:28px;line-height:36px}.nav{height:64px;padding:6px 0}.fab{height:56px;padding:0 20px 0 16px;gap:12px;font-size:16px;bottom:80px;border-radius:16px}.fab .i{font-size:24px}.snack{bottom:148px}.av[style]{width:36px;height:36px}}
 </style>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div class="snack" id="snack" role="status" hidden></div>
@@ -131,6 +131,10 @@ req:[
 let S,q='',flt='',tab='offen',tm;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!S?.acc)S=seed();
+// Abhängigkeiten: Schritt -> Index des Schritts, auf den er wartet
+const DEP={s1:{3:0,1:3,2:0},s2:{0:1},s4:{1:0},s5:{1:0},s7:{1:0}};
+const deps=()=>{if(S.dep)return;S.dep=1;for(const s of S.svc)for(const[i,n]of Object.entries(DEP[s.id]||{}))if(s.parts[i])s.parts[i][2]=n;for(const q of S.req)if(!q.bad)for(const[i,n]of Object.entries(DEP[q.svc]||{}))if(q.parts[i])q.parts[i].n=n};
+deps();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const A=id=>S.acc.find(a=>a.id===id),V=id=>S.svc.find(s=>s.id===id),R=id=>S.req.find(r=>r.id==id);
 const user=()=>S.me==='user',who=()=>user()?'Anna Berger':A(S.me).lead+', '+A(S.me).name;
@@ -142,6 +146,10 @@ const F={it:sup(5),hr:shp(9,.07),geb:shp(4,.13,Math.PI),fuhr:shp(12,.05),fin:shp
 document.head.appendChild(document.createElement('style')).textContent=Object.keys(F).map(c=>`.s-${c}{--shape:${F[c]};--shape-to:${FT[c]||sup(5)}}`).join('');
 const sq=(a,ic)=>`<span class="sq s-${a.c}" style="background:var(--c-${a.c});color:var(--o-${a.c})">${ico(ic||a.ic)}</span>`;
 const ac=id=>{const a=A(id);return`<span class="chip a" style="background:var(--c-${a.c});color:var(--o-${a.c})">${esc(a.name)}</span>`};
+const waits=(r,p)=>!p.ok&&p.n!=null&&!r.parts[p.n].ok?r.parts[p.n]:null;
+// Reihenfolge und Einrücktiefe aus den Abhängigkeiten
+const tree=ns=>{const o=[],w=(n,d)=>ns.forEach((x,i)=>{if((x??-1)===n){o.push([i,d]);w(i,d+1)}});w(-1,0);return o};
+const lane=(a,d,h,b)=>`<div class="lane" style="--d:${Math.min(d,5)};--bgc:var(--c-${a.c});background:var(--c-${a.c});color:var(--o-${a.c})"><div class="ct">${d?ico('subdirectory_arrow_right'):''}${ico(a.ic)}<h3>${esc(a.name)}${h}</h3></div>${b}</div>`;
 const uniq=x=>[...new Set(x)];
 const due=r=>{if(!open(r))return'Erledigt';const mid=x=>new Date(x).setHours(0,0,0,0),d=Math.round((mid(r.due)-mid(Date.now()))/day);return d<0?`<span class="late">${-d===1?'1 Tag':-d+' Tage'} überfällig</span>`:d===0?'Heute fällig':d===1?'Morgen fällig':`Fällig in ${d} Tagen`};
 const when=x=>new Date(x).toLocaleDateString('de-DE',{day:'numeric',month:'long'});
@@ -159,15 +167,15 @@ services:()=>`<div class="head"><div><h1>${user()?'Was brauchst du?':'Services'}
 service:id=>{const s=V(id);if(!s)return views.services();const l=S.req.filter(r=>r.svc===id&&open(r)&&(!user()||r.mine));
 return`<button class="btn text" data-do="go" data-v="services">${ico('arrow_back')}Services</button><div class="head" style="margin-top:12px"><div class="ct">${sq(A(s.acc),s.ic)}<div><h1>${esc(s.name)}</h1><p>${esc(s.d)}</p></div></div><div class="act" style="flex:none"><button class="btn m" data-do="order" data-v="${id}">Anfragen</button><button class="btn m outl" data-do="bad" data-v="${id}">Störung melden</button></div></div>
 ${broken(s)?`<span class="chip err">${ico('error')}Gestört, ${esc(A(s.acc).name)} arbeitet daran</span>`:''}
-<div class="two"><section class="stack"><h2>So arbeiten die Bereiche zusammen</h2><div class="lanes">${s.parts.map(p=>`<div class="lane" style="background:var(--c-${A(p[0]).c});color:var(--o-${A(p[0]).c})"><div class="ct">${ico(A(p[0]).ic)}<h3>${esc(A(p[0]).name)}</h3></div><p>${esc(p[1])}</p></div>`).join('')}</div></section>
+<div class="two"><section class="stack"><h2>So arbeiten die Bereiche zusammen</h2><p class="bm">${s.parts.some(p=>p[2]!=null)?'Ein eingerückter Schritt beginnt erst, wenn der Schritt fertig ist, unter dem er hängt.':'Alle Schritte können sofort beginnen.'}</p><div class="lanes">${tree(s.parts.map(p=>p[2])).map(([i,d])=>lane(A(s.parts[i][0]),d,'',`<p>${esc(s.parts[i][1])}</p>`)).join('')}</div></section>
 <section class="stack"><div class="card out"><h3>Verantwortlich</h3><p>${esc(A(s.acc).lead)}, ${esc(A(s.acc).name)}</p><h3>Übliche Dauer</h3><p>${s.days===1?'1 Tag':s.days+' Tage'}</p></div><div class="card out"><h3>${user()?'Deine offenen Anfragen':'Offene Anfragen'}</h3>${l.map(r=>`<button class="btn text" style="justify-content:flex-start;text-align:start;margin-left:-12px" data-do="go" data-v="anfrage-${r.id}">${esc(r.t)}</button>`).join('')||'<p class="bm">Zurzeit keine.</p>'}</div></section></div>`},
 anfragen:()=>{const m=S.req.filter(r=>user()?r.mine:r.parts.some(p=>p.a===S.me)),isO=r=>user()?open(r):r.parts.some(p=>p.a===S.me&&!p.ok),l=m.filter(r=>tab==='offen'?isO(r):!isO(r)).sort((a,b)=>a.due-b.due),n=m.filter(isO).length;
 return`<div class="head"><div><h1>${user()?'Meine Anfragen':'Aufgaben für '+esc(A(S.me).name)}</h1><p>${n?n===1?'Eine ist offen.':n+' sind offen.':'Alles erledigt.'}</p></div></div><div class="grp" role="group" aria-label="Ansicht">${[['offen','Offen'],['fertig','Erledigt']].map(([i,x])=>`<button data-do="tab" data-v="${i}" aria-pressed="${tab===i}">${tab===i?ico('check'):''}${x}</button>`).join('')}</div>
-<div class="list">${l.map(r=>{const d=r.parts.filter(p=>p.ok).length,s=V(r.svc),mine=r.parts.filter(p=>p.a===S.me);return`<a class="li" href="#anfrage-${r.id}">${sq(A(s.acc),r.bad?'error':s.ic)}<div><h3>${esc(r.t)}</h3><p class="bm">${user()?`${d} von ${r.parts.length} Schritten erledigt`:esc(mine.map(p=>p.t).join(', '))}</p></div><span class="r">${due(r)}</span></a>`}).join('')||`<p class="empty">${tab==='offen'?'Nichts offen.':'Noch nichts erledigt.'}</p>`}</div>`},
+<div class="list">${l.map(r=>{const d=r.parts.filter(p=>p.ok).length,s=V(r.svc),mine=r.parts.filter(p=>p.a===S.me);return`<a class="li" href="#anfrage-${r.id}">${sq(A(s.acc),r.bad?'error':s.ic)}<div><h3>${esc(r.t)}</h3><p class="bm">${user()?`${d} von ${r.parts.length} Schritten erledigt`:esc(mine.map(p=>p.t).join(', '))}</p>${user()||!mine.some(p=>waits(r,p))?'':`<p class="bm">Wartet auf ${uniq(mine.map(p=>waits(r,p)).filter(Boolean).map(p=>esc(A(p.a).name))).join(', ')}</p>`}</div><span class="r">${due(r)}</span></a>`}).join('')||`<p class="empty">${tab==='offen'?'Nichts offen.':'Noch nichts erledigt.'}</p>`}</div>`},
 anfrage:id=>{const r=R(id);if(!r)return views.anfragen();const d=r.parts.filter(p=>p.ok).length,s=V(r.svc),as=uniq(r.parts.map(p=>p.a)),on=user()?!!r.mine:as.includes(S.me);
 return`<button class="btn text" data-do="go" data-v="anfragen">${ico('arrow_back')}${user()?'Meine Anfragen':'Aufgaben'}</button><div class="head" style="margin-top:12px"><div><h1>${esc(r.t)}</h1><p>Nr. ${r.id}, angefragt von ${esc(r.by)} am ${when(r.at)}. ${due(r)}</p></div></div>
 <div class="wave" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${r.parts.length}" aria-valuenow="${d}">${d?`<div style="width:${d/r.parts.length*100}%"><svg viewBox="0 0 2000 14" aria-hidden="true"><path d="M0 7${' q10 -9 20 0 q10 9 20 0'.repeat(50)}"/></svg></div>`:''}${open(r)?'<i></i>':''}</div>
-<div class="two"><section class="stack"><h2>${d} von ${r.parts.length} Schritten erledigt</h2><div class="lanes">${as.map(a=>`<div class="lane" style="--bgc:var(--c-${A(a).c});background:var(--c-${A(a).c});color:var(--o-${A(a).c})"><div class="ct">${ico(A(a).ic)}<h3>${esc(A(a).name)}${a===S.me?' (dein Bereich)':''}</h3></div>${r.parts.map((p,i)=>p.a!==a?'':`<label><input type="checkbox" id="p${i}" data-r="${r.id}" data-i="${i}" ${p.ok?'checked':''} ${a===S.me?'':'disabled'}><span class="${p.ok?'done':''}">${esc(p.t)}</span></label>`).join('')}</div>`).join('')}</div>
+<div class="two"><section class="stack"><h2>${d} von ${r.parts.length} Schritten erledigt</h2><div class="lanes">${tree(r.parts.map(p=>p.n)).map(([i,d])=>{const p=r.parts[i],w=waits(r,p),me=p.a===S.me;return lane(A(p.a),d,me?' (dein Bereich)':'',`<label><input type="checkbox" id="p${i}" data-r="${r.id}" data-i="${i}" ${p.ok?'checked':''} ${me&&!w?'':'disabled'}><span class="${p.ok?'done':''}">${esc(p.t)}</span></label>${w?`<p class="wt">${ico('hourglass_empty')}Wartet auf ${esc(A(w.a).name)}: ${esc(w.t)}</p>`:''}`)}).join('')}</div>
 ${user()||!on?'':`<div><button class="btn tonal" data-do="invite" data-v="${r.id}">${ico('group_add')}Bereich dazuholen</button></div>`}</section>
 <section class="stack"><div class="card out"><h3>Beschreibung</h3><p>${esc(r.note||'Keine weiteren Angaben.')}</p><h3>Service</h3><div><button class="btn text" style="margin-left:-12px" data-do="go" data-v="service-${s.id}">${esc(s.name)}</button></div></div>
 <div class="card out"><h3>Verlauf</h3>${on?`<form data-f="msg" data-v="${r.id}" class="stack" style="--fbg:var(--md-sys-color-surface);margin-top:8px">${field('msg','Nachricht an alle Beteiligten',{req:1})}<div><button class="btn tonal">Senden</button></div></form>`:''}<ul class="log">${r.log.map(l=>`<li><small>${esc(l.w)}, ${when(l.at)}</small>${esc(l.x)}</li>`).join('')||'<li class="bm">Noch keine Nachrichten.</li>'}</ul></div></section></div>`},
@@ -189,25 +197,25 @@ flt:v=>{flt=v;draw()},tab:v=>{tab=v;draw()},
 as:v=>{S.me=v;tab='offen';menu(0);const h=location.hash;/^#anfrage-/.test(h)?draw(1):go(v==='user'?'services':'anfragen')},
 order:v=>dlg('order',v,esc(V(v).name)+' anfragen',field('t','Für wen oder wofür?',{req:1})+field('n','Was sollen wir wissen?',{area:1})+`<p class="bm">Beteiligt: ${uniq(V(v).parts.map(p=>p[0])).map(a=>esc(A(a).name)).join(', ')}</p>`,'Absenden'),
 bad:v=>dlg('bad',v,'Störung melden',field('t','Was funktioniert nicht?',{req:1})+field('n','Seit wann und wo?',{area:1}),'Melden'),
-invite:v=>dlg('invite',v,'Bereich dazuholen',field('a','Bereich',{opts:accOpts([S.me])})+field('t','Was soll der Bereich tun?',{req:1}),'Dazuholen'),
+invite:v=>dlg('invite',v,'Bereich dazuholen',field('a','Bereich',{opts:accOpts([S.me])})+field('t','Was soll der Bereich tun?',{req:1})+field('w','Beginnt nach',{opts:'<option value="">Kann sofort beginnen</option>'+R(v).parts.map((p,i)=>`<option value="${i}">${esc(A(p.a).name+': '+p.t)}</option>`).join('')}),'Dazuholen'),
 newacc:()=>dlg('newacc','','Neues Konto',field('t','Name des Bereichs',{req:1})+field('l','Leitung',{req:1})+field('n','Wofür ist der Bereich da?'),'Anlegen'),
-newsvc:()=>dlg('newsvc','','Neuer Service für '+esc(A(S.me).name),field('t','Name des Services',{req:1})+field('n','Was bekommt man?',{req:1})+field('p','Euer Schritt',{req:1})+field('a','Weiterer Bereich',{opts:'<option value="">Keiner</option>'+accOpts([S.me])})+field('p2','Schritt des weiteren Bereichs'),'Anlegen'),
-reset:()=>{const m=S.me;S=seed();S.me=A(m)?m:'it';draw(1);say('Beispieldaten sind zurückgesetzt.')}};
+newsvc:()=>dlg('newsvc','','Neuer Service für '+esc(A(S.me).name),field('t','Name des Services',{req:1})+field('n','Was bekommt man?',{req:1})+field('p','Euer Schritt',{req:1})+field('a','Weiterer Bereich',{opts:'<option value="">Keiner</option>'+accOpts([S.me])})+field('p2','Schritt des weiteren Bereichs')+field('o','Reihenfolge',{opts:'<option value="1">Erst euer Schritt, dann der weitere Bereich</option><option value="2">Erst der weitere Bereich, dann euer Schritt</option><option value="0">Beide gleichzeitig</option>'}),'Anlegen'),
+reset:()=>{const m=S.me;S=seed();deps();S.me=A(m)?m:'it';draw(1);say('Beispieldaten sind zurückgesetzt.')}};
 const val=i=>$('#'+i)?.value.trim()||'';
-const mk=(v,t,bad)=>{const s=V(v),n=Date.now(),id=S.n++;S.req.push({id,svc:v,t,bad,by:user()?'Anna Berger':A(S.me).lead,mine:user()?1:0,note:val('n'),at:n,due:n+(bad?1:s.days)*day,parts:bad?[{a:s.acc,t:'Störung beheben'}]:s.parts.map(p=>({a:p[0],t:p[1]})),log:[]});return id};
+const mk=(v,t,bad)=>{const s=V(v),n=Date.now(),id=S.n++;S.req.push({id,svc:v,t,bad,by:user()?'Anna Berger':A(S.me).lead,mine:user()?1:0,note:val('n'),at:n,due:n+(bad?1:s.days)*day,parts:bad?[{a:s.acc,t:'Störung beheben'}]:s.parts.map(p=>({a:p[0],t:p[1],n:p[2]??null})),log:[]});return id};
 const sub={
-order:v=>{go('anfrage-'+mk(v,V(v).name+': '+val('t')));say('Anfrage ist raus. Alle Bereiche haben ihren Schritt erhalten.')},
+order:v=>{go('anfrage-'+mk(v,V(v).name+': '+val('t')));say('Anfrage ist raus. Die Bereiche arbeiten sie Schritt für Schritt ab.')},
 bad:v=>{go('anfrage-'+mk(v,val('t'),1));say('Störung ist gemeldet.')},
-invite:v=>{const a=val('a'),r=R(v);r.parts.push({a,t:val('t')});r.log.unshift({w:who(),x:`${A(a).name} ist jetzt dabei: ${val('t')}`,at:Date.now()});draw();say(A(a).name+' arbeitet jetzt mit.')},
+invite:v=>{const a=val('a'),r=R(v);r.parts.push({a,t:val('t'),n:val('w')===''?null:+val('w')});r.log.unshift({w:who(),x:`${A(a).name} ist jetzt dabei: ${val('t')}`,at:Date.now()});draw();say(A(a).name+' arbeitet jetzt mit.')},
 msg:v=>{R(v).log.unshift({w:who(),x:val('msg'),at:Date.now()});draw()},
 newacc:()=>{const n=S.acc.length;S.acc.push({id:'k'+Date.now(),name:val('t'),c:['x1','x2','x3'][(n-5)%3],ic:'domain',lead:val('l'),d:val('n')||'Neuer Bereich'});draw();say('Konto ist angelegt und kann sofort mitarbeiten.')},
-newsvc:()=>{const a=val('a'),id='n'+Date.now();S.svc.push({id,name:val('t'),acc:S.me,ic:'design_services',d:val('n'),days:5,parts:[[S.me,val('p')],...a?[[a,val('p2')||'Mitwirken']]:[]]});go('service-'+id);say('Service ist angelegt.')}};
+newsvc:()=>{const a=val('a'),id='n'+Date.now();S.svc.push({id,name:val('t'),acc:S.me,ic:'design_services',d:val('n'),days:5,parts:[[S.me,val('p'),a&&val('o')==='2'?1:null],...a?[[a,val('p2')||'Mitwirken',val('o')==='1'?0:null]]:[]]});go('service-'+id);say('Service ist angelegt.')}};
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b)return act[b.dataset.do](b.dataset.v);if(e.target.closest('#me'))return menu($('#menu').hidden);if(!e.target.closest('#menu'))menu(0)});
 document.addEventListener('keydown',e=>{if($('#menu').hidden)return;if(e.key==='Escape'){menu(0);$('#me').focus()}const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const l=[...document.querySelectorAll('#menu button')];l[(l.indexOf(document.activeElement)+d+l.length)%l.length].focus()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;for(const i of f.querySelectorAll('[required]'))if(!i.value.trim()){i.value='';i.reportValidity();return}sub[f.dataset.f](f.dataset.v);if($('#dlg').open)$('#dlg').close();save()});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#cards').innerHTML=cards()}});
-document.addEventListener('change',e=>{const c=e.target;if(!c.dataset.r)return;const r=R(c.dataset.r),p=r.parts[c.dataset.i];p.ok=c.checked?1:0;r.log.unshift({w:who(),x:(p.ok?'Erledigt: ':'Wieder offen: ')+p.t,at:Date.now()});draw();$('#'+c.id)?.focus();if(!open(r))say('Alle Schritte sind erledigt.')});
+document.addEventListener('change',e=>{const c=e.target;if(!c.dataset.r)return;const r=R(c.dataset.r),p=r.parts[c.dataset.i];p.ok=c.checked?1:0;r.log.unshift({w:who(),x:(p.ok?'Erledigt: ':'Wieder offen: ')+p.t,at:Date.now()});draw();$('#'+c.id)?.focus();const nx=p.ok?r.parts.filter(x=>!x.ok&&x.n==c.dataset.i):[];if(!open(r))say('Alle Schritte sind erledigt.');else if(nx.length)say('Jetzt an der Reihe: '+uniq(nx.map(x=>A(x.a).name)).join(', '))});
 addEventListener('hashchange',()=>draw(1));
 draw();
 }
