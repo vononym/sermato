@@ -18,7 +18,7 @@ Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Prozessauswertun
 | `ticket` | Fall-ID für das Process Mining |
 | `kategorie` | z. B. Serviceanfrage, Störung |
 | `service` | betroffener Service |
-| `bereitstellung`, `serviceangebot` | aus dem SLA des Tickets |
+| `bereitstellung`, `serviceangebot`, `sla` | aus dem SLA des Tickets |
 | `aktivitaet` | fester Wert aus der Liste unten |
 | `schritt` | Name des Schritts |
 | `bereich` | Konto, das handelt oder zuständig ist |

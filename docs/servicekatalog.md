@@ -6,10 +6,12 @@ Der zentrale Servicekatalog ist das Herzstück von SerMaTo. Jedes Ticket, ob Ser
 
 | Begriff | Bedeutung | Beispiel |
 | --- | --- | --- |
-| **Service** | Eintrag im Katalog mit Beschreibung, Rollen und Ablauf. Nur intern sichtbar. | Laptop |
-| **Bereitstellung** | Konkrete Form, in der ein Service läuft (in anderen Tools „Service-Instanz“). Darauf beziehen sich Störungen. | Außendienst |
-| **Serviceangebot** | Zusagen: Servicezeit, Frist für Anfragen, Frist für Störungen | Premium |
-| **SLA** | Verbindet eine Bereitstellung mit einem Serviceangebot für eine Gruppe von Konsumenten. Erst dadurch ist sie veröffentlicht. | Außendienst + Premium für den Vertrieb |
+| **Service** | Eintrag im Katalog mit Beschreibung, Rollen und Ablauf. Nur intern sichtbar. | Netzwerkdruck |
+| **Servicebereitstellung** | Konkrete Form, in der ein Service läuft (in anderen Tools „Service-Instanz“). Darauf beziehen sich Störungen. | Netzwerkdruck Hamburg |
+| **Serviceangebot** | Leistungsumfang und Zusagen: Servicezeit, Frist für Anfragen, Frist für Störungen | Premium Netzwerkdruck (inkl. Farbe und A3) |
+| **SLA** | Verbindet eine Bereitstellung mit einem Serviceangebot für eine Gruppe von Konsumenten. Erst dadurch ist sie veröffentlicht. | Premium Netzwerkdruck in Hamburg für VIPs |
+
+Alle vier haben einen eigenen, vollständigen Namen. Den Namen des SLA schlägt SerMaTo aus Angebot, Bereitstellung und Gruppe vor.
 
 Ein Service hat beliebig viele Bereitstellungen und Serviceangebote. Ein SLA gehört zu genau einer Bereitstellung und einem Serviceangebot.
 
