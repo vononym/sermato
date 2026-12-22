@@ -4,7 +4,9 @@
 
 - Maßgeblich ist https://m3.material.io. Keine anderen Designsysteme oder UI-Bibliotheken mit eigenem Stil (z. B. Bootstrap, Tailwind-Themes, shadcn).
 - Nur Komponenten, die Material 3 kennt. Fehlt etwas, wird es aus Material-3-Komponenten zusammengesetzt.
-- Farben nur über Farbrollen (`--md-sys-color-*`), erzeugt mit Googles `material-color-utilities`. Ausgangsfarbe: `#00639B`. Keine freien Farbwerte in Komponenten. Bereichsfarben sind Container-Paare aus demselben Werkzeug.
+- Farben nur über Farbrollen (`--md-sys-color-*`), erzeugt mit Googles `material-color-utilities` aus drei Ausgangsfarben (Primär, Sekundär, Tertiär) des Konto-Designs, siehe `docs/konto-design.md`. Keine freien Farbwerte in Komponenten.
+- Icons, die einem Objekt zugewiesen sind, erscheinen immer in der Icon-Farbe des Kontos (`--i-<konto>`), Flächen und Text dazu in `--c-<konto>` und `--o-<konto>`.
+- Zeiten immer in der Zeitzone, Beträge in der Währung des Konto-Designs anzeigen.
 - Schrift Roboto in der Material-3-Typskala, Icons nur Material Symbols Outlined.
 - Formen, State Layer, Abstände und Breakpoints nach Material 3. Helles und dunkles Schema gehören immer dazu.
 - **M3 Expressive ist Standard:** Bewegung über Federkurven des Schemas „Expressive“ (Tokens `--spring-*` und `--fx-*`), betonte Typografie, größere Eckenradien, Formwandel bei Druck und Auswahl, Material Shapes, verbundene Button-Gruppen, segmentierte Listen, gewellter Fortschrittsbalken.

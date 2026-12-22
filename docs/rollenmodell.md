@@ -17,6 +17,7 @@ Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Se
 | Services, Bereitstellungen, Angebote, SLAs, Servicerollen besetzen | nein | alle | eigenes Konto | alle |
 | Prozesse und Audittrail | nein | nein | Tickets mit Beteiligung des eigenen Kontos | alle |
 | Personen, Teams, Zugriffsrollen | nein | nein | eigenes Konto | alle |
+| Konto-Design | nein | nein | eigenes Konto | alle und Unternehmen |
 | Kostensätze | nein | nein | eigenes Konto | alle |
 | Konten, Servicekategorien, Liste der Servicerollen | nein | nein | nein | ja |
 | Globale Admins ernennen | nein | nein | nein | ja |

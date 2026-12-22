@@ -28,7 +28,7 @@ Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Prozessauswertun
 
 ## Aktivitäten
 
-Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt, Kostensatz geändert. Rolle ergänzt, Rolle besetzt. Bereitstellung angelegt, Serviceangebot angelegt, SLA veröffentlicht, SLA beendet. Servicekategorie angelegt, umbenannt, gelöscht, geändert. Person angelegt, Zugriffsrechte geändert.
+Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt, Kostensatz geändert. Rolle ergänzt, Rolle besetzt. Bereitstellung angelegt, Serviceangebot angelegt, SLA veröffentlicht, SLA beendet. Servicekategorie angelegt, umbenannt, gelöscht, geändert. Person angelegt, Zugriffsrechte geändert. Konto-Design geändert, Icon geändert.
 
 „Freigegeben“ und „begonnen“ sind getrennt, damit Wartezeit und Bearbeitungszeit unterscheidbar sind.
 
