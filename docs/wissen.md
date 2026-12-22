@@ -9,12 +9,12 @@ Ein Knowledge-Artikel ist eine kurze Anleitung, die Mitarbeitenden im Portal unt
 - Ein CI (Gerät, Server, Software, Raum) gehört zu mindestens einer Servicebereitstellung. Pro CI ist festgelegt, ob Mitarbeitende es im Portal auswählen können.
 - Der genaueste Artikel wird zuerst vorgeschlagen: CI vor Bereitstellung vor Service.
 
-## Redaktioneller Prozess
+## Redaktions-Flow
 
 Entwurf → Prüfschritte → produktiv schalten.
 
 1. Jeder Experte kann vorschlagen, auch direkt aus einem Ticket.
-2. Prüfschritte sind frei einstellbar: Name, wer prüft, Vier-Augen-Prinzip. Der Prozess steht bei der Organisation, ein Konto kann einen eigenen haben.
+2. Prüfschritte sind frei einstellbar: Name, wer prüft, Vier-Augen-Prinzip. Der Flow steht bei der Organisation, ein Konto kann einen eigenen haben.
 3. Produktiv schaltet nur der **Knowledge Manager** des Service. Das ist fest. Ob er Prüfschritte überspringen darf, ist einstellbar.
 4. Eine neue Fassung ersetzt die produktive erst, wenn sie freigegeben ist.
 5. Nach einer einstellbaren Zahl von Monaten steht der Artikel zur erneuten Prüfung an.

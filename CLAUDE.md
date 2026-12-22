@@ -40,9 +40,9 @@
 - Jede neue Einstellung klärt: nur Organisation, geerbt oder je Konto. Leerer Wert heißt geerbt, geerbte Werte nie kopieren.
 - Im Portal gilt das Portal-Design (`PO`), im Arbeitsbereich die Farben des Kontos (`cols3`).
 
-## Workflows
+## Flows
 
-- Regeln stehen in `docs/workflows.md`, die Logik nur in `prototyp/workflow-logik.js`.
+- Regeln stehen in `docs/flows.md`, die Logik nur in `prototyp/workflow-logik.js`.
 - Neue Objekte bekommen einen Eintrag in `O` und ihre Auslöser in `AUS` in `prototyp/workflow.js`.
 - Tickets und Vorgänge speichern ihre Schritte fest. Niemand genehmigt seinen eigenen Vorgang.
 
@@ -67,7 +67,13 @@
 
 - Jede neue Funktion, die etwas ändert, schreibt ein Ereignis in den Audittrail. Felder und Regeln stehen in `docs/audittrail.md`.
 - Ereignisse werden nur angehängt, nie geändert.
-- Prozessauswertungen werden nur aus dem Audittrail berechnet und zeigen Bereiche, keine einzelnen Personen.
+- Auswertungen in FlowIQ werden nur aus dem Audittrail berechnet und zeigen Bereiche, keine einzelnen Personen.
+
+## Begriffe
+
+- Prozesse, Workflows und Abläufe heißen in Oberfläche und Dokumentation immer **Flow** (der Flow, die Flows), auch Redaktions-Flow und Standard-Flow. Ein laufender Flow an einem Objekt heißt Vorgang.
+- Das Process-Mining-Modul heißt **FlowIQ**.
+- Dateinamen und Bezeichner im Code (`workflow.js`, `prozessFehler`) bleiben, sie sind nirgends sichtbar.
 
 ## Sprache
 

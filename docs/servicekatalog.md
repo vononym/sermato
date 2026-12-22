@@ -6,7 +6,7 @@ Der zentrale Servicekatalog ist das Herzstück von SerMaTo. Jedes Ticket, ob Ser
 
 | Begriff | Bedeutung | Beispiel |
 | --- | --- | --- |
-| **Service** | Eintrag im Katalog mit Beschreibung, Rollen und Ablauf. Nur intern sichtbar. | Netzwerkdruck |
+| **Service** | Eintrag im Katalog mit Beschreibung, Rollen und Flow. Nur intern sichtbar. | Netzwerkdruck |
 | **Servicebereitstellung** | Konkrete Form, in der ein Service läuft (in anderen Tools „Service-Instanz“). Darauf beziehen sich Störungen. | Netzwerkdruck Hamburg |
 | **Serviceangebot** | Leistungsumfang und Zusagen: Servicezeit, Frist für Anfragen, Frist für Störungen | Premium Netzwerkdruck (inkl. Farbe und A3) |
 | **SLA** | Verbindet eine Bereitstellung mit einem Serviceangebot für eine Gruppe von Konsumenten. Erst dadurch ist sie veröffentlicht. | Premium Netzwerkdruck in Hamburg für VIPs |
@@ -15,7 +15,7 @@ Alle vier haben einen eigenen, vollständigen Namen. Den Namen des SLA schlägt 
 
 Ein Service hat beliebig viele Bereitstellungen und Serviceangebote. Ein SLA gehört zu genau einer Bereitstellung und einem Serviceangebot.
 
-**Configuration Items** hängen an Bereitstellungen, siehe `wissen.md`. Den Ablauf einer Anfrage legt ein Workflow fest, sonst der Standardablauf des Service, siehe `workflows.md`.
+**Configuration Items** hängen an Bereitstellungen, siehe `wissen.md`. Die Schritte einer Anfrage legt ein Flow fest, sonst der Standard-Flow des Service, siehe `flows.md`.
 
 ## Servicekategorien
 
@@ -26,7 +26,7 @@ Ein Service hat beliebig viele Bereitstellungen und Serviceangebote. Ein SLA geh
 
 ## Anfragevorlagen
 
-Jeder Service hat mindestens eine Anfragevorlage. Sie legt fest, was angefragt wird und welches Formular im Ticket erscheint, siehe `formulare.md`. Den Ablauf der Schritte übernimmt sie vom Service.
+Jeder Service hat mindestens eine Anfragevorlage. Sie legt fest, was angefragt wird und welches Formular im Ticket erscheint, siehe `formulare.md`. Die Reihenfolge der Schritte übernimmt sie vom Service.
 
 ## Regeln
 

@@ -1,4 +1,4 @@
-/* Logik für Workflows: Auswahl, Aufbau der Schritte aus Bedingungen und Abhängigkeiten, Prüfung. Keine Oberfläche, kein Speicher.
+/* Logik für Flows: Auswahl, Aufbau der Schritte aus Bedingungen und Abhängigkeiten, Prüfung. Keine Oberfläche, kein Speicher.
    Schritt: {id, name, art: aufgabe|genehmigung, wer, nach:[ids], bed:{f, op, w}|null}. „nach“ zeigt nur auf Schritte weiter oben, so entstehen keine Kreise. */
 (function (root) {
   const leer = v => v === undefined || v === null || (Array.isArray(v) ? !v.length : String(v).trim() === ''), gleich = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
@@ -20,7 +20,7 @@
   const wahl = (l, c) => l.filter(w => trifft(w, c)).sort((a, b) => rang(b) - rang(a))[0] || null;
   const konflikt = (w, l) => { const eng = x => rang(x) + '|' + x.acc, ueber = (a, b) => !a.length && !b.length || a.some(x => b.includes(x)); return l.find(x => x.id !== w.id && x.an && w.an && x.obj === w.obj && x.ev === w.ev && eng(x) === eng(w) && (w.ziel.vor.length ? ueber(w.ziel.vor, x.ziel.vor) : ueber(w.ziel.svc, x.ziel.svc))) || null; };
   function fehler(w) {
-    const e = [], oben = new Set(), namen = new Set(); if (!String(w.name || '').trim()) e.push('Gib dem Workflow einen Namen.'); if (!w.schritte.length) e.push('Füge mindestens einen Schritt hinzu.');
+    const e = [], oben = new Set(), namen = new Set(); if (!String(w.name || '').trim()) e.push('Gib dem Flow einen Namen.'); if (!w.schritte.length) e.push('Füge mindestens einen Schritt hinzu.');
     if (w.schritte.length && w.schritte.every(s => s.bed)) e.push('Mindestens ein Schritt muss ohne Bedingung sein, sonst kann der Vorgang leer sein.');
     for (const s of w.schritte) { const n = String(s.name || '').trim(); if (!n) e.push('Ein Schritt hat noch keinen Namen.'); else if (namen.has(n.toLowerCase())) e.push(`„${n}“ gibt es doppelt.`); namen.add(n.toLowerCase()); if (!s.wer) e.push(`„${n}“: Wähle, wer zuständig ist.`); if (s.nach.some(x => !oben.has(x))) e.push(`„${n}“ kann nur nach Schritten beginnen, die weiter oben stehen.`); if (s.bed && (!s.bed.f || s.bed.op !== 'gefuellt' && leer(s.bed.w))) e.push(`„${n}“: Die Bedingung ist unvollständig.`); oben.add(s.id); }
     return [...new Set(e)];

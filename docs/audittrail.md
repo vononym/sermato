@@ -1,13 +1,13 @@
-# Audittrail und Process Mining
+# Audittrail und FlowIQ
 
-Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Prozessauswertung wird daraus berechnet.
+Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Auswertung in FlowIQ wird daraus berechnet.
 
 ## Regeln
 
 1. **Lückenlos:** Jede Änderung an Tickets, Schritten, Services, Konten und Rechten schreibt ein Ereignis, in derselben Datenbanktransaktion wie die Änderung selbst. Das gilt auch für automatische Vorgänge und Schnittstellen.
 2. **Nur anhängen:** Ereignisse werden nie geändert oder überschrieben, auch nicht durch Admins. Korrekturen sind neue Ereignisse. Eine Prüfsummenkette macht Manipulation erkennbar.
 3. **Genaue Zeiten:** Zeitstempel vergibt der Server in UTC mit Millisekunden.
-4. **Zugriff:** Audittrail und Process-Mining-Dashboard sehen nur Admins des eigenen Mandanten. Der Globale Admin sieht alles, der Kontoadmin die Tickets, an denen sein Konto beteiligt ist, und die Verwaltungsereignisse seines Kontos. Auch Einsicht und Export werden protokolliert.
+4. **Zugriff:** Audittrail und FlowIQ sehen nur Admins des eigenen Mandanten. Der Globale Admin sieht alles, der Kontoadmin die Tickets, an denen sein Konto beteiligt ist, und die Verwaltungsereignisse seines Kontos. Auch Einsicht und Export werden protokolliert.
 
 ## Felder je Ereignis
 
@@ -15,7 +15,7 @@ Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Prozessauswertun
 | --- | --- |
 | `ereignis_nr` | fortlaufend je Mandant |
 | `zeitpunkt` | Serverzeit |
-| `ticket` | Fall-ID für das Process Mining |
+| `ticket` | Fall-ID für FlowIQ |
 | `ticketart` | z. B. Serviceanfrage, Störung |
 | `servicekategorie` | Kategorie des Services, z. B. Infrastruktur › Drucken |
 | `service` | betroffener Service |
@@ -33,11 +33,11 @@ Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegebe
 
 „Freigegeben“ und „begonnen“ sind getrennt, damit Wartezeit und Bearbeitungszeit unterscheidbar sind.
 
-Dazu kommen Ereignisse für Knowledge-Artikel, CIs, Redaktionsprozess, Workflows, Genehmigungen und Vorgänge, siehe `wissen.md` und `workflows.md`. Eine abgelehnte Genehmigung zählt im Process Mining als Abweichung, Vorgänge zählen dort noch nicht mit.
+Dazu kommen Ereignisse für Knowledge-Artikel, CIs, Redaktions-Flow, Flows, Genehmigungen und Vorgänge, siehe `wissen.md` und `flows.md`. Eine abgelehnte Genehmigung zählt in FlowIQ als Abweichung, Vorgänge zählen dort noch nicht mit.
 
-## Dashboard
+## FlowIQ, das Process-Mining-Modul
 
-- Ablaufgrafik je Ticketart, Servicekategorie und Service, Beschriftung der Verbinder umschaltbar zwischen Anzahl, Prozent, Dauer und Kosten, mit einstellbarem Detailgrad
+- Flow-Grafik je Ticketart, Servicekategorie und Service, Beschriftung der Verbinder umschaltbar zwischen Anzahl, Prozent, Dauer und Kosten, mit einstellbarem Detailgrad
 - Varianten, Durchlaufzeit (Median), Pünktlichkeit, Umwege, Warte- und Bearbeitungszeit je Schritt
 - Kosten = Bearbeitungszeit (ohne Warten auf Antworten) × aktiver Anteil × Stundensatz des Bereichs. Sätze pflegt der Globale Admin, der Kontoadmin nur den eigenen, Änderungen stehen im Audittrail. Später sollten gebuchte Zeiten den geschätzten Anteil ersetzen.
 - Weg von der Auswertung bis zum einzelnen Ereignis

@@ -11,8 +11,8 @@
 | Sprache, Zeitzone, Währung | Vorgabe | erbt oder eigener Wert, je Feld |
 | Farben im Arbeitsbereich | Vorgabe | erbt oder eigene |
 | Portal-Design | Vorgabe | erbt oder eigenes, im Ganzen |
-| Redaktionsprozess | Vorgabe | erbt oder eigener |
-| Workflows | gelten für alle | eigene kommen dazu und gehen vor |
+| Redaktions-Flow | Vorgabe | erbt oder eigener |
+| Flows | gelten für alle | eigene kommen dazu und gehen vor |
 | Servicekategorien, Servicerollen | nur hier | nein |
 
 Geerbte Werte werden nicht kopiert. Ändert die Organisation etwas, wirkt es sofort in allen Konten, die erben.

@@ -4,7 +4,7 @@ Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Se
 
 - **Mitarbeiter:** alle in der Organisation
   - **Experte:** wer an mindestens einer Serviceerbringung beteiligt ist
-    - **Konto-Designer:** Unterrolle, gestaltet Formulare, Workflows, Redaktionsprozess und Design des eigenen Kontos, siehe `formulare.md`
+    - **Konto-Designer:** Unterrolle, gestaltet Formulare, Flows, Redaktions-Flow und Design des eigenen Kontos, siehe `formulare.md`
     - **Service Owner:** Unterrolle, führt die Kostenmodelle der eigenen Services, siehe `servicekosten.md`
   - **Admin**
     - **Kontoadmin:** verwaltet das eigene Konto
@@ -17,11 +17,11 @@ Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Se
 | Self-Service-Portal: Services bestellen, Störungen melden, eigene Tickets | ja | ja | ja | ja |
 | Alle Tickets sehen und bearbeiten, Bereiche dazuholen | nein | ja | ja | ja |
 | Services, Bereitstellungen, Angebote, SLAs, Servicerollen besetzen | nein | alle | eigenes Konto | alle |
-| Prozesse und Audittrail | nein | nein | Tickets mit Beteiligung des eigenen Kontos | alle |
+| FlowIQ und Audittrail | nein | nein | Tickets mit Beteiligung des eigenen Kontos | alle |
 | Personen, Teams, Zugriffsrollen | nein | nein | eigenes Konto | alle |
 | Knowledge-Artikel vorschlagen | nein | ja | ja | ja |
 | Knowledge-Artikel produktiv schalten | nein | nur Knowledge Manager des Service | nur als Knowledge Manager | nur als Knowledge Manager |
-| Formulare, Anfragevorlagen, Workflows, Redaktionsprozess | nein | nur Konto-Designer, eigenes Konto | eigenes Konto | alle |
+| Formulare, Anfragevorlagen, Flows, Redaktions-Flow | nein | nur Konto-Designer, eigenes Konto | eigenes Konto | alle |
 | Einstellungen und Design | nein | nur Konto-Designer, eigenes Konto | eigenes Konto | Organisation und alle |
 | Kostensätze | nein | nein | eigenes Konto | alle |
 | Konten, Servicekategorien, Liste der Servicerollen | nein | nein | nein | ja |

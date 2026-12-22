@@ -1,4 +1,4 @@
-/* Logik für Knowledge-Artikel: Geltungsbereich, Auswahl im Portal, redaktioneller Prozess. Keine Oberfläche, kein Speicher.
+/* Logik für Knowledge-Artikel: Geltungsbereich, Auswahl im Portal, Redaktions-Flow. Keine Oberfläche, kein Speicher.
    Inhalt i: {titel, kurz, worte, schritte:[], min, ic, bst:[], ci:[]}. Leere bst und ci heißt: gilt für den ganzen Service. */
 (function (root) {
   const PS = typeof module !== 'undefined' && module.exports ? require('./portal-suche.js') : root.PortalSuche;
