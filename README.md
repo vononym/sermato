@@ -1,0 +1,16 @@
+# SerMaTo
+
+Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunkt und offen für alle Bereiche, nicht nur für die IT.
+
+## Leitlinien
+
+- **Einfach:** Anwender wählen einen Service, den Rest regelt SerMaTo.
+- **Service im Mittelpunkt:** Jede Anfrage und jede Störung gehört zu einem Service.
+- **Konten für Bereiche:** Jeder Bereich kann ein eigenes Konto mit eigenen Services und Aufgaben haben.
+- **Zusammenarbeit:** Mehrere Bereiche arbeiten an derselben Anfrage.
+- **Hosting in Deutschland.**
+- **Design:** ausschließlich Google Material 3 mit M3 Expressive, siehe `CLAUDE.md`.
+
+## Stand
+
+`prototyp/index.html` ist ein klickbarer Prototyp mit Beispieldaten. Er läuft ohne Installation im Browser. Eingaben bleiben nur in diesem Browser; es gibt noch keinen Server, keine Anmeldung und keine Datenbank.

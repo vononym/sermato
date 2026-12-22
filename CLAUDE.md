@@ -1,0 +1,16 @@
+# Regeln für SerMaTo
+
+## Design: ausschließlich Google Material 3 mit M3 Expressive
+
+- Maßgeblich ist https://m3.material.io. Keine anderen Designsysteme oder UI-Bibliotheken mit eigenem Stil (z. B. Bootstrap, Tailwind-Themes, shadcn).
+- Nur Komponenten, die Material 3 kennt. Fehlt etwas, wird es aus Material-3-Komponenten zusammengesetzt.
+- Farben nur über Farbrollen (`--md-sys-color-*`), erzeugt mit Googles `material-color-utilities`. Ausgangsfarbe: `#00639B`. Keine freien Farbwerte in Komponenten. Bereichsfarben sind Container-Paare aus demselben Werkzeug.
+- Schrift Roboto in der Material-3-Typskala, Icons nur Material Symbols Outlined.
+- Formen, State Layer, Abstände und Breakpoints nach Material 3. Helles und dunkles Schema gehören immer dazu.
+- **M3 Expressive ist Standard:** Bewegung über Federkurven des Schemas „Expressive“ (Tokens `--spring-*` und `--fx-*`), betonte Typografie, größere Eckenradien, Formwandel bei Druck und Auswahl, Material Shapes, verbundene Button-Gruppen, segmentierte Listen, gewellter Fortschrittsbalken.
+- Google liefert die Expressive-API als `MaterialExpressiveTheme` in Jetpack Compose (Android). Für das Web gibt es davon keine offizielle Fassung; im Web werden die Vorgaben als CSS-Tokens und eigene Komponenten umgesetzt. Referenz für Größen und Verhalten ist Compose Material3.
+- Bei `prefers-reduced-motion` entfallen Bewegungen.
+
+## Sprache
+
+Oberfläche und Dokumentation auf Deutsch, Anrede „du“.
