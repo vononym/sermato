@@ -26,14 +26,15 @@ Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Prozessauswertun
 
 ## Aktivitäten
 
-Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt.
+Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt, Kostensatz geändert.
 
 „Freigegeben“ und „begonnen“ sind getrennt, damit Wartezeit und Bearbeitungszeit unterscheidbar sind.
 
 ## Dashboard
 
-- Ablaufgrafik je Kategorie und Service, umschaltbar zwischen Häufigkeit und Dauer, mit einstellbarem Detailgrad
+- Ablaufgrafik je Kategorie und Service, Beschriftung der Verbinder umschaltbar zwischen Anzahl, Prozent, Dauer und Kosten, mit einstellbarem Detailgrad
 - Varianten, Durchlaufzeit (Median), Pünktlichkeit, Umwege, Warte- und Bearbeitungszeit je Schritt
+- Kosten = Bearbeitungszeit (ohne Warten auf Antworten) × aktiver Anteil × Stundensatz des Bereichs. Sätze pflegt der Admin, Änderungen stehen im Audittrail. Später sollten gebuchte Zeiten den geschätzten Anteil ersetzen.
 - Weg von der Auswertung bis zum einzelnen Ereignis
 - Export als CSV für andere Process-Mining-Werkzeuge
 
