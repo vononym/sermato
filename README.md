@@ -5,7 +5,7 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 ## Leitlinien
 
 - **Einfach:** Anwender wählen einen Service, den Rest regelt SerMaTo.
-- **Service im Mittelpunkt:** Jede Anfrage und jede Störung gehört zu einem Service.
+- **Service im Mittelpunkt:** Der zentrale Servicekatalog ist das Herzstück, siehe `docs/servicekatalog.md`. Jede Anfrage und jede Störung gehört zu einem Service.
 - **Konten für Bereiche:** Jeder Bereich kann ein eigenes Konto mit eigenen Services und Aufgaben haben.
 - **Zusammenarbeit:** Mehrere Bereiche arbeiten an derselben Anfrage.
 - **Nachvollziehbar:** Ein lückenloser Audittrail ermöglicht Process Mining, siehe `docs/audittrail.md`.

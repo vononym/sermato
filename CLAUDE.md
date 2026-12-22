@@ -11,6 +11,12 @@
 - Google liefert die Expressive-API als `MaterialExpressiveTheme` in Jetpack Compose (Android). Für das Web gibt es davon keine offizielle Fassung; im Web werden die Vorgaben als CSS-Tokens und eigene Komponenten umgesetzt. Referenz für Größen und Verhalten ist Compose Material3.
 - Bei `prefers-reduced-motion` entfallen Bewegungen.
 
+## Servicekatalog
+
+- Der Servicekatalog ist der Kern des Datenmodells, siehe `docs/servicekatalog.md`. Jedes Ticket gehört zu Service, Bereitstellung und SLA.
+- Begriffe einheitlich verwenden: Service, Bereitstellung (nicht „Instanz“), Serviceangebot, SLA.
+- Konsumenten sehen nur Bereitstellungen mit aktivem SLA.
+
 ## Audittrail
 
 - Jede neue Funktion, die etwas ändert, schreibt ein Ereignis in den Audittrail. Felder und Regeln stehen in `docs/audittrail.md`.

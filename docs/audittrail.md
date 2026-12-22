@@ -18,6 +18,7 @@ Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Prozessauswertun
 | `ticket` | Fall-ID für das Process Mining |
 | `kategorie` | z. B. Serviceanfrage, Störung |
 | `service` | betroffener Service |
+| `bereitstellung`, `serviceangebot` | aus dem SLA des Tickets |
 | `aktivitaet` | fester Wert aus der Liste unten |
 | `schritt` | Name des Schritts |
 | `bereich` | Konto, das handelt oder zuständig ist |
@@ -26,7 +27,7 @@ Der Audittrail ist die Grundlage von SerMaTo, kein Zusatz. Jede Prozessauswertun
 
 ## Aktivitäten
 
-Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt, Kostensatz geändert.
+Ticket angelegt, zugewiesen, abgeschlossen, wieder geöffnet. Schritt freigegeben, begonnen, erledigt, wieder geöffnet. Bereich dazugeholt, an anderen Bereich gegeben. Rückfrage gestellt, Antwort erhalten, Nachricht geschrieben. Ursache gefunden, Lösung bestätigt, Frist überschritten. Konto angelegt, Service angelegt, Kostensatz geändert. Rolle ergänzt, Rolle besetzt. Bereitstellung angelegt, Serviceangebot angelegt, SLA veröffentlicht, SLA beendet.
 
 „Freigegeben“ und „begonnen“ sind getrennt, damit Wartezeit und Bearbeitungszeit unterscheidbar sind.
 
