@@ -27,6 +27,13 @@
 - Zugriffsrollen (was jemand darf) stehen in `docs/rollenmodell.md`: Mitarbeiter, Experte, Admin mit Kontoadmin und Globalem Admin. Servicerollen (wer für einen Service zuständig ist) stehen in `docs/servicekatalog.md`. Beides nie vermischen.
 - Jede neue Funktion legt fest, welche Zugriffsrolle sie nutzen darf. Rechte werden auf dem Server geprüft, nicht nur in der Oberfläche.
 
+## Self-Service-Portal
+
+- Mitarbeitende arbeiten nur im Portal, nie in der Oberfläche der Experten. Regeln stehen in `docs/portal.md`.
+- KI-Antworten nie ungeprüft übernehmen: `pruefen()` lässt nur Services zu, für die die Person ein gültiges SLA hat. Die KI bekommt auch nur diese genannt.
+- Das Portal muss ohne KI funktionieren. Vor dem Absenden bestätigt immer ein Mensch.
+- Keine internen Begriffe (SLA, Bereitstellung, Umlage) in Texten für Mitarbeitende, Namen von SLAs ausgenommen.
+
 ## Servicekosten
 
 - Regeln, Rechte und Datenmodell stehen in `docs/servicekosten.md`. Gerechnet wird nur in `prototyp/kosten-rechnen.js`, Texte stehen in `prototyp/kosten-texte.js`.

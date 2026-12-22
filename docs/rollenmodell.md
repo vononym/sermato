@@ -13,7 +13,7 @@ Zugriffsrollen regeln, was jemand in SerMaTo darf. Sie bauen aufeinander auf. Se
 
 | | Mitarbeiter | Experte | Kontoadmin | Globaler Admin |
 | --- | --- | --- | --- | --- |
-| Services bestellen, Störungen melden, eigene Tickets | ja | ja | ja | ja |
+| Self-Service-Portal: Services bestellen, Störungen melden, eigene Tickets | ja | ja | ja | ja |
 | Alle Tickets sehen und bearbeiten, Bereiche dazuholen | nein | ja | ja | ja |
 | Services, Bereitstellungen, Angebote, SLAs, Servicerollen besetzen | nein | alle | eigenes Konto | alle |
 | Prozesse und Audittrail | nein | nein | Tickets mit Beteiligung des eigenen Kontos | alle |
