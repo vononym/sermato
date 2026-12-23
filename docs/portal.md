@@ -12,6 +12,24 @@ Eigene Oberfläche für alle Mitarbeitenden. Experten und Admins erreichen sie �
 5. Die Person sieht den Vorschlag mit der zugesagten Zeit aus ihrem SLA, kann alles ändern und sendet selbst ab.
 6. Ist die Störung schon bekannt, bietet das Portal „Betrifft mich auch“ an, statt ein zweites Ticket anzulegen. Wer sich anschließt, sieht den Stand, aber nicht die Beschreibung der anderen Person.
 
+## Services auswählen
+
+Logik in `prototyp/katalog-logik.js`, Oberfläche in `prototyp/portal-katalog.js`.
+
+1. **Kategorie:** Die erste Ebene zeigt nur Kategorien, in denen etwas für die Person freigeschaltet ist. Ein Service steht dort nur, wenn er zu keiner Kategorie gehört.
+2. **Service:** In der Kategorie stehen Unterkategorien und Services.
+3. **Serviceumgebung:** Im Service stehen die Serviceumgebungen der Person. Gibt es nur eine, führt der Service direkt dorthin.
+
+Der Pfad oben führt auf jede Ebene zurück. Suche und Filter gehen durch alle Ebenen darunter.
+
+| Art | Form des Icons |
+| --- | --- |
+| Kategorie | Stern, in der sekundären Farbe |
+| Service | abgerundetes Quadrat, in der Farbe des Kontos |
+| Serviceumgebung | Kreis, in der Farbe des Kontos |
+
+Die Art steht immer auch als Wort über dem Namen, die Form ist nie der einzige Hinweis. Das Wort „Serviceumgebung“ ist dafür auch im Portal erlaubt. Dieselben Formen gelten im Arbeitsbereich.
+
 ## Widgets
 
 | Widget | Inhalt |

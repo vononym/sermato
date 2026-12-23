@@ -26,7 +26,7 @@
 
 - Der Servicekatalog ist der Kern des Datenmodells, siehe `docs/servicekatalog.md`. Jedes Ticket gehört zu Service, Serviceumgebung und SLA.
 - Begriffe einheitlich verwenden: Service, Serviceumgebung (englisch Service Environment, nicht „Instanz“ oder „Bereitstellung“), Serviceangebot, SLA. Musterbeispiel: Netzwerkdruck, Netzwerkdruck Hamburg, Premium Netzwerkdruck, Premium Netzwerkdruck in Hamburg für VIPs.
-- Jeder Service gehört zu genau einer Servicekategorie, höchstens zwei Stufen. „Kategorie“ meint immer die Servicekategorie, Serviceanfrage und Störung sind Ticketarten.
+- Jeder Service gehört zu höchstens einer Servicekategorie, höchstens zwei Stufen. „Kategorie“ meint immer die Servicekategorie, Serviceanfrage und Störung sind Ticketarten.
 - Konsumenten sehen nur Serviceumgebungen mit aktivem SLA.
 
 ## Rollenmodell
@@ -39,7 +39,8 @@
 - Mitarbeitende arbeiten nur im Portal, nie in der Oberfläche der Experten. Regeln stehen in `docs/portal.md`.
 - KI-Antworten nie ungeprüft übernehmen: `pruefen()` lässt nur Services zu, für die die Person ein gültiges SLA hat. Die KI bekommt auch nur diese genannt.
 - Das Portal muss ohne KI funktionieren. Vor dem Absenden bestätigt immer ein Mensch.
-- Keine internen Begriffe (SLA, Serviceumgebung, Umlage) in Texten für Mitarbeitende, Namen von SLAs ausgenommen.
+- Im Portal gilt: erst Kategorie, dann Service, dann Serviceumgebung (`docs/portal.md`). Formen der Icons über `sq(a, ic, form)` mit `svc` oder `umg`, Kategorien über `PKM.katIc(k)`, dazu immer die Art als Wort.
+- Keine internen Begriffe (SLA, Umlage) in Texten für Mitarbeitende, Namen von SLAs ausgenommen. „Serviceumgebung“ steht nur als Art eines Eintrags.
 
 ## Konten
 

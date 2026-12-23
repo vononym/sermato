@@ -20,7 +20,7 @@ Ein Service hat beliebig viele Serviceumgebungen und Serviceangebote. Ein SLA ge
 ## Servicekategorien
 
 - Kategorien stehen vor den Services und haben höchstens zwei Stufen, z. B. Infrastruktur › Drucken.
-- Jeder Service gehört zu genau einer Kategorie der ersten oder zweiten Stufe. So zählt er in Auswertungen nur einmal. Soll ein Service unter weiteren Begriffen auffindbar sein, lösen das später Suchbegriffe, nicht eine zweite Kategorie.
+- Jeder Service gehört zu höchstens einer Kategorie der ersten oder zweiten Stufe. Ohne Kategorie steht er im Portal auf der ersten Ebene. So zählt er in Auswertungen nur einmal. Soll ein Service unter weiteren Begriffen auffindbar sein, lösen das später Suchbegriffe, nicht eine zweite Kategorie.
 - Der Globale Admin legt Kategorien an, benennt sie um und löscht leere. Den Service ordnen Experten zu.
 - „Servicekategorie“ ist nicht „Ticketart“ (Serviceanfrage, Störung).
 

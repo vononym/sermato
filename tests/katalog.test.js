@@ -1,0 +1,5 @@
+const t = require('node:test'), a = require('node:assert'), L = require('../prototyp/katalog-logik.js'), K = [{ id: 'inf', up: '' }, { id: 'dru', up: 'inf' }, { id: 'leer', up: '' }, { id: 'per', up: '' }], S = [{ id: 'druck', kat: 'dru' }, { id: 'netz', kat: 'inf' }, { id: 'hr', kat: 'per' }, { id: 'frei', kat: '' }, { id: 'alt', kat: 'weg' }], n = e => [e.kats.map(k => k.id), e.svcs.map(s => s.id)];
+t.test('Erste Ebene: Kategorien mit Inhalt, Services nur ohne Kategorie', () => a.deepEqual(n(L.ebene(K, S)), [['inf', 'per'], ['frei', 'alt']]));
+t.test('In der Kategorie: Unterkategorien und eigene Services', () => { a.deepEqual(n(L.ebene(K, S, 'inf')), [['dru'], ['netz']]); a.deepEqual(n(L.ebene(K, S, 'dru')), [[], ['druck']]); });
+t.test('Kategorien ohne freigeschaltete Services bleiben verborgen', () => a.deepEqual(n(L.ebene(K, [S[2]])), [['per'], []]));
+t.test('Weg und Zählung über beide Stufen', () => { a.deepEqual(L.weg(K, 'dru').map(k => k.id), ['inf', 'dru']); a.deepEqual(L.weg(K, ''), []); a.deepEqual(L.unter(K, S, 'inf').map(s => s.id), ['druck', 'netz']); });
