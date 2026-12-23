@@ -141,6 +141,10 @@
 - Regeln stehen in `docs/flows.md`, die Logik nur in `prototyp/automat-logik.js`. Zugangsdaten nur als `{{geheim.NAME}}`, Inhalte von Aufrufen nie in den Audittrail.
 - Testantworten immer als Test kennzeichnen, in PROD gibt es sie nicht.
 
+## Auswirkung
+
+- Jede Störung hat eine Auswirkung (`r.ausw`), Standard `niedrig`. Hochgestuft wird nur in `prototyp/auswirkung-logik.js`, immer mit Ereignis im Audittrail.
+
 ## Audittrail
 
 - Jede neue Funktion, die etwas ändert, schreibt ein Ereignis in den Audittrail. Felder und Regeln stehen in `docs/audittrail.md`.

@@ -1,0 +1,15 @@
+/* Auswirkung einer Störung: Pflichtangabe beim Melden, Hochstufen bei weiteren Störungen derselben Serviceumgebung. Logik: auswirkung-logik.js, Regeln: docs/aenderungen.md */
+self.AuswirkungModul = app => {
+  const { $, esc, ico, plain, draw, say, ev, ich, work, R, BS, act, sub, dlg, open } = app, S = () => app.S(), L = self.AuswirkungLogik;
+  Object.assign(app.TY, { awneu: 'Auswirkung festgelegt', awhoch: 'Auswirkung automatisch hochgestuft', awaend: 'Auswirkung geändert' });
+  const wahl = (k, a) => Object.keys(L.ST).map(x => `<option value="${x}" ${x === (k || L.STD) ? 'selected' : ''}>${L.text(x)}</option>`).join(''), feld = (k, a = 'id="aw"') => `<label class="f"><span>Auswirkung</span><select ${a} required>${wahl(k)}</select></label>`, name = r => L.ST[r.ausw || L.STD][0];
+  /* Nach jedem Melden, Weiterleiten und Wiederöffnen */
+  const pruefe = r => { for (const x of L.hochstufen(S().req, r)) { x.r.ausw = x.neu; x.r.log.unshift({ w: 'System', x: `Auswirkung hochgestuft von ${L.ST[x.alt][0]} auf ${L.ST[x.neu][0]}: Auch Ticket ${x.weil} betrifft ${BS(r.b).name}`, at: Date.now() }); ev(x.r.id, 'awhoch', { w: 'System', o: L.text(x.alt), v: L.text(x.neu), x: `${x.n} offene Störungen an ${BS(r.b).name}, ausgelöst durch Ticket ${x.weil}` }); } };
+  const horch = (c, t) => { const r = c && R(c); if (!r?.bad || !['neu', 'auf'].includes(t)) return; if (t === 'neu') ev(c, 'awneu', { v: L.text(r.ausw || L.STD) }); pruefe(r); };
+  const chip = r => r.bad ? plain(r.ausw === 'top' ? 'crisis_alert' : 'group', `Auswirkung ${name(r)}`, r.ausw === 'top') : '';
+  const amTicket = r => !r.bad ? '' : `<div class="card out"><h3>Auswirkung</h3><p><b>${name(r)}</b><br><span class="bm">${L.ST[r.ausw || L.STD][1]}</span></p>${work() && open(r) && app.darfTicket(r) ? `<div><button class="btn text" style="margin-left:-12px" data-do="awaend" data-v="${r.id}">${ico('edit')}Auswirkung ändern</button></div>` : ''}</div>`;
+  act.awaend = id => { const r = R(id); if (!r?.bad || !open(r) || !app.darfTicket(r)) return; dlg('awaend', id, 'Auswirkung ändern', `${feld(r.ausw)}<label class="f"><span>Begründung</span><input id="aw-g" maxlength="200" required autocomplete="off"></label><p class="bm">Kommt eine weitere Störung an dieser Serviceumgebung dazu, stuft SerMaTo wieder hoch.</p>`, 'Speichern'); };
+  sub.awaend = id => { const r = R(id), k = $('#aw').value, g = $('#aw-g').value.trim(), alt = r?.ausw || L.STD; if (!r?.bad || !open(r) || !app.darfTicket(r) || !L.gueltig(k)) return; if (k === alt) return say('Es gab nichts zu ändern.'); r.ausw = k; r.log.unshift({ w: app.who(), x: `Auswirkung geändert von ${L.ST[alt][0]} auf ${L.ST[k][0]}: ${g}`, at: Date.now() }); ev(id, 'awaend', { o: L.text(alt), v: L.text(k), x: g }); draw(); };
+  const start = () => S().req.forEach(r => { if (r.bad && !L.gueltig(r.ausw)) r.ausw = L.STD; });
+  return { pruefe, feld, wahl, name, horch, chip, amTicket, start, text: r => L.text(r.ausw || L.STD), gueltig: k => L.gueltig(k) ? k : L.STD, STD: L.STD };
+};

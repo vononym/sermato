@@ -14,6 +14,23 @@ ITIL (Version 5) legt kein festes Statusmodell fest. Die Status folgen den Aktiv
 - Ändert sich das Risiko vor der Freigabe, berechnet SerMaTo die Schritte neu. Erledigtes bleibt erledigt.
 - Der Termin kommt aus den Implementierungsfenstern, siehe `change-kalender.md`.
 
+## Auswirkung einer Störung
+
+Pflichtangabe bei jeder Störung, Standard ist **Niedrig**. Logik in `prototyp/auswirkung-logik.js`.
+
+| Auswirkung | Bedeutung |
+| --- | --- |
+| Niedrig | Service für einen Benutzer beeinträchtigt |
+| Medium | Service nicht verfügbar für einen Benutzer |
+| Hoch | Service für einige Benutzer beeinträchtigt |
+| Top | Service nicht verfügbar für einige Benutzer |
+
+- **Automatisch hochstufen:** Sind zwei oder mehr Störungen an derselben Serviceumgebung offen, wird aus Niedrig Hoch und aus Medium Top, bei allen offenen Störungen dort. Geprüft wird beim Melden, bei „Betrifft mich auch“, beim Weiterleiten an eine andere Serviceumgebung und beim Wiederöffnen. Wer gemeldet hat, spielt keine Rolle.
+- **Im Audittrail** steht „Auswirkung automatisch hochgestuft“ von „System“, mit altem und neuem Wert, der Zahl der offenen Störungen und dem auslösenden Ticket. Auch die erste Angabe und jede Änderung von Hand stehen dort.
+- Ändern können Zuständige des Tickets mit Begründung. Von selbst zurückgestuft wird nie.
+- „Betrifft mich auch“ übernimmt die Auswirkung des ersten Tickets.
+- Störungen aus der Zeit vor diesem Feld gelten als Niedrig.
+
 ## BPMN
 
 Jeder Flow lässt sich als BPMN-2.0-Modell ansehen: eingerichtete Flows, Standard-Flow eines Service, Redaktions-Flow, laufende Tickets und Vorgänge. Speichern als PDF oder als BPMN-XML mit Diagramm. Modell, Anordnung und Ausgabe stehen in `bpmn-logik.js`.
