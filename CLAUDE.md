@@ -99,6 +99,13 @@
 - Tickets speichern einen festen Stand des Formulars. Änderungen am Formular ändern nie alte Tickets.
 - Werte vertraulicher Felder nie in den Audittrail und nie an die KI geben.
 
+## Zeiten, Projekte, Abwesenheit
+
+- Regeln stehen in `docs/zeiten.md`, `docs/projekte.md` und `docs/abwesenheit.md`, gerechnet wird nur in `prototyp/zeit-logik.js`. Die Schnittstelle steht in `docs/api/abrechnung.yaml` und muss zu `nutzlast()` passen.
+- Neue Objektseiten bekommen „Zeiten“ über `haenge()` in `zeit.js`, neue Objektarten einen Eintrag in `O` in `anhang.js`.
+- Beträge sind ganze Cent, Dauern ganze Minuten. Niemand gibt eigene Zeiten oder eigenen Urlaub frei. Abgerechnetes nie ändern, nur korrigieren.
+- Krankheit sehen nur die Person, ihre Vorgesetzten und die Personalstelle. Überall sonst, auch im Audittrail, steht nur „abwesend“. Nie nach der Diagnose fragen, nie an KI oder Schnittstelle geben.
+
 ## Servicekosten
 
 - Regeln, Rechte und Datenmodell stehen in `docs/servicekosten.md`. Gerechnet wird nur in `prototyp/kosten-rechnen.js`, Texte stehen in `prototyp/kosten-texte.js`.

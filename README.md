@@ -36,6 +36,9 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 - **Automatisierung:** Flows lösen Webhooks aus und warten auf Antworten, siehe `docs/flows.md`.
 - **Sicherheit und Federation:** Tickets nur für beteiligte Teams, Zusammenarbeit zwischen Konten nach Genehmigung, siehe `docs/sicherheit.md`.
 - **Vorschau:** Jeder Name führt zum Datensatz, siehe `docs/vorschau.md`.
+- **Zeiten:** Aufwände auf jede Aktivität buchen, mit Prozent je Tag und Woche, siehe `docs/zeiten.md`.
+- **Projekte:** Budget, Retainer oder Time and Material, mit Schnittstelle zur Abrechnung, siehe `docs/projekte.md`.
+- **Urlaub und Krankmeldungen:** Antrag, Genehmigung, Urlaubskonto, siehe `docs/abwesenheit.md`.
 - **Kosten verstehen:** Service Owner ermitteln, was ihre Services kosten, siehe `docs/servicekosten.md`.
 - **Hosting in Deutschland.**
 - **Design:** Google Material 3 mit M3 Expressive als Standard, je Konto wahlweise Microsoft Fluent 2 oder Apple Liquid Glass, siehe `docs/designsysteme.md`.
