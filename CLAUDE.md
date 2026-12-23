@@ -43,6 +43,11 @@
 - Im Portal gilt: erst Kategorie, dann Service, dann Serviceumgebung (`docs/portal.md`). Formen der Icons über `sq(a, ic, form)` mit `svc` oder `umg`, Kategorien über `PKM.katIc(k)`, dazu immer die Art als Wort.
 - Keine internen Begriffe (SLA, Umlage) in Texten für Mitarbeitende, Namen von SLAs ausgenommen. „Serviceumgebung“ steht nur als Art eines Eintrags.
 
+## Kanäle
+
+- Regeln stehen in `docs/kanaele.md`, die Logik nur in `prototyp/kanal-logik.js`. Tickets aus jedem Kanal entstehen über `sende()` in `portal.js`.
+- Neue Ereignisse, die Mitarbeitende betreffen, bekommen einen Eintrag in `ANLASS`. Interne Nachrichten, vertrauliche Felder und Inhalte geschützter Konten nie in einen Chat geben.
+
 ## Konten
 
 - Zwei Ebenen: Organisationskonto (`S.co`, in Texten „Organisation“, nicht „Unternehmen“) und Support-Konten, siehe `docs/konten.md`.

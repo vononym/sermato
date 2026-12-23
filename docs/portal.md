@@ -48,7 +48,7 @@ Favoriten sind persönliche Einstellungen und stehen nicht im Audittrail.
 - **KI und Hosting:** Der Prototyp fragt Claude über das Konto der Person, die ihn öffnet. Für das Produkt braucht es ein Modell, dessen Betrieb zur Zusage „Hosting in Deutschland“ passt, dazu Auftragsverarbeitung und Information der Mitarbeitenden.
 - Suchwörter der Services gehören in den Servicekatalog. Im Prototyp stehen sie im Code.
 - Auswertung, wie oft Vorschläge übernommen oder geändert werden
-- Benachrichtigungen per E-Mail oder Chat, Spracheingabe, Fotos anhängen
+- Benachrichtigungen per E-Mail, Spracheingabe, Fotos anhängen
 
 ## Bereiche und Wissen
 
@@ -57,6 +57,7 @@ Favoriten sind persönliche Einstellungen und stehen nicht im Audittrail.
 
 ## Dazugekommen
 
+- **Neu für dich** und Melden per Chat, siehe `kanaele.md`
 - **Pulse** unter dem Startbereich, siehe `pulse.md`
 - **Geplante Wartungen**: nur veröffentlichte Angaben zu Services, die die Person nutzt, siehe `change-kalender.md`
 - **Wissen** und Learning Nuggets, siehe `lernen.md`

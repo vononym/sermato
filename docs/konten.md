@@ -17,6 +17,7 @@
 | Redaktions-Flow | Vorgabe | erbt oder eigener |
 | Flows | gelten für alle | eigene kommen dazu und gehen vor |
 | Servicekategorien, Servicerollen | nur hier | nein |
+| Kanäle (Teams, Slack, Google Chat) | nur hier | nein |
 
 Geerbte Werte werden nicht kopiert. Ändert die Organisation etwas, wirkt es sofort in allen Konten, die erben.
 
