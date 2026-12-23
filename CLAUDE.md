@@ -1,8 +1,9 @@
 # Regeln für SerMaTo
 
-## Design: ausschließlich Google Material 3 mit M3 Expressive
+## Design: Google Material 3 mit M3 Expressive, je Konto wahlweise Microsoft Fluent 2
 
-- Maßgeblich ist https://m3.material.io. Keine anderen Designsysteme oder UI-Bibliotheken mit eigenem Stil (z. B. Bootstrap, Tailwind-Themes, shadcn).
+- Jedes Konto wählt zwischen Material 3 (Standard) und Fluent 2, Regeln stehen in `docs/designsysteme.md`. Komponenten entstehen für Material 3, Abweichungen für Fluent stehen nur in `FLUENT` in `prototyp/designsystem.js`. Neue Icons bekommen gleich einen Eintrag in `prototyp/fluent-icons.js`. Neue Ansichten in beiden prüfen.
+- Die folgenden Punkte beschreiben Material 3. Maßgeblich ist https://m3.material.io. Keine weiteren Designsysteme oder UI-Bibliotheken mit eigenem Stil (z. B. Bootstrap, Tailwind-Themes, shadcn).
 - Nur Komponenten, die Material 3 kennt. Fehlt etwas, wird es aus Material-3-Komponenten zusammengesetzt.
 - Farben nur über Farbrollen (`--md-sys-color-*`), erzeugt mit Googles `material-color-utilities` aus drei Ausgangsfarben (Primär, Sekundär, Tertiär) des Konto-Designs, siehe `docs/konten.md`. Keine freien Farbwerte in Komponenten.
 - Standard ist die SerMaTo-Marke: Tomatenrot `#FF3B30`, Blattgrün `#7CC242`, Navy `#0B0F1A`, Hellgrau `#F5F7FA`, Weiß. Nur für sie sind die Rollenwerte fest hinterlegt (`MARKE`), jedes Paar aus Fläche und Text hat mindestens 4,5:1 Kontrast. Tomatenrot ist Akzent, nie Fehlerfarbe.

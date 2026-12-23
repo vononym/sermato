@@ -11,7 +11,7 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 - **Service im Mittelpunkt:** Jede Funktion klärt ihren Bezug zum Service. Der zentrale Servicekatalog ist das Herzstück, siehe `docs/servicekatalog.md`. Jede Anfrage und jede Störung gehört zu einem Service.
 - **Organisation und Support-Konten:** Die Organisation gibt Grundeinstellungen vor, darunter hat jeder Bereich ein eigenes Konto, siehe `docs/konten.md`.
 - **Einfache Rechte:** Mitarbeiter, Experten und zwei Arten von Admins, siehe `docs/rollenmodell.md`.
-- **Eigenes Gesicht:** Jedes Support-Konto kann ein eigenes Design und Portal-Design haben, siehe `docs/konten.md`.
+- **Eigenes Gesicht:** Jedes Support-Konto kann ein eigenes Design und Portal-Design haben, siehe `docs/konten.md`. Zur Wahl stehen Material 3 und Microsoft Fluent 2, siehe `docs/designsysteme.md`.
 - **Fokus:** Eine Arbeitsliste für alles, was zu tun ist, mit Vertretungen, siehe `docs/fokus.md`.
 - **Zusammenarbeit:** Mehrere Bereiche arbeiten an derselben Anfrage.
 - **Nachvollziehbar:** Ein lückenloser Audittrail ermöglicht FlowIQ, das Process Mining von SerMaTo, siehe `docs/audittrail.md`.
@@ -37,7 +37,7 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 - **Vorschau:** Jeder Name führt zum Datensatz, siehe `docs/vorschau.md`.
 - **Kosten verstehen:** Service Owner ermitteln, was ihre Services kosten, siehe `docs/servicekosten.md`.
 - **Hosting in Deutschland.**
-- **Design:** ausschließlich Google Material 3 mit M3 Expressive, siehe `CLAUDE.md`.
+- **Design:** Google Material 3 mit M3 Expressive als Standard, je Konto wahlweise Microsoft Fluent 2, siehe `docs/designsysteme.md`.
 
 ## Stand
 
