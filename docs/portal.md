@@ -43,3 +43,13 @@ Favoriten sind persönliche Einstellungen und stehen nicht im Audittrail.
 - **Geplante Wartungen**: nur veröffentlichte Angaben zu Services, die die Person nutzt, siehe `change-kalender.md`
 - **Wissen** und Learning Nuggets, siehe `lernen.md`
 - Informationsanfrage, Beschwerde und Lob, siehe `kontaktkarte.md`
+
+## „Betrifft mich auch“
+
+- Der Knopf legt ein eigenes Ticket im Namen der Person an, die ihn anklickt, und gruppiert es mit dem zuerst erfassten Ticket (`r.gr`). Wer schon ein Ticket dazu hat, kommt dorthin.
+- Gearbeitet wird nur am ersten Ticket. Ist es erledigt, sind es alle. Wird es wieder geöffnet, alle anderen auch.
+- Zuständige können ein Ticket aus der Gruppe lösen, Tickets nachträglich gruppieren und allen auf einmal schreiben. Wer sonst betroffen ist, sehen Mitarbeitende nicht, nur die Anzahl.
+
+## Feedback
+
+Nach Tickets, zu Services und in Umfragen, siehe `servicequalitaet.md`.

@@ -180,7 +180,7 @@
     if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
     return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
   }
-  const csvFeld = x => { x = typeof x === 'number' ? String(x).replace('.', ',') : String(x ?? ''); if (/^[=+@-]/.test(x) && Number.isNaN(zahl(x))) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
+  const csvFeld = x => { if (typeof x === 'string' && x.includes('\u2063') && root.RichtextLogik) x = root.RichtextLogik.text(x); x = typeof x === 'number' ? String(x).replace('.', ',') : String(x ?? ''); if (/^[=+@-]/.test(x) && Number.isNaN(zahl(x))) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
   const csv = zeilen => zeilen.map(z => z.map(csvFeld).join(';')).join('\r\n');
   function csvLesen(text) {
     text = text.replace(/^\uFEFF/, ''); const kopf = text.split(/\r?\n/)[0], tr = (kopf.match(/;/g) || []).length >= (kopf.match(/,/g) || []).length ? ';' : ',';

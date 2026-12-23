@@ -118,6 +118,29 @@
 - Jede Person gehört zu genau einer Organisation (`ORM.orgVon`), daraus folgen keine Rechte.
 - Neue Objektarten bekommen Anhänge über `O` in `anhang.js`. Attribute `data-…` je Modul eindeutig benennen, alle Module hören auf dieselben Eingaben.
 
+## Servicequalität
+
+- Regeln stehen in `docs/servicequalitaet.md`, gerechnet wird nur in `prototyp/qualitaet-logik.js`. Keine XLAs, Serviceumgebung statt Serviceinstanz.
+- Zielwerte stehen nur in der Angebotsversion, nie am SLA. Aktive Versionen nie ändern.
+- Fehlende Messwerte nie als 0 oder negativ behandeln. Zusammenhänge nie als Ursache zeigen.
+- Jedes SLA hat einen Typ: `out`, `in` oder `sup`.
+
+## Sicherheit und Federation
+
+- Regeln stehen in `docs/sicherheit.md`. Jede Liste mit Tickets fragt `app.sieht(r)`, Ereignisse `app.siehtEv(e)`.
+- Aufgaben an andere Konten nur, wenn `SIM.aufgOk()` es erlaubt.
+
+## Richtext, Vorschau, Bilder
+
+- Mehrzeilige Felder bekommen die Werkzeugleiste von selbst, technische Felder tragen `data-nort` oder `.mono`. Wo reiner Text nötig ist: `RichtextLogik.text()`.
+- Neue Objektarten bekommen einen Eintrag in `prototyp/vorschau.js`, siehe `docs/vorschau.md`.
+- Icons von Organisationen kommen aus `BIM.org(o)`, Bilder von Personen aus `avt(u)`.
+
+## Automatisierung
+
+- Regeln stehen in `docs/flows.md`, die Logik nur in `prototyp/automat-logik.js`. Zugangsdaten nur als `{{geheim.NAME}}`, Inhalte von Aufrufen nie in den Audittrail.
+- Testantworten immer als Test kennzeichnen, in PROD gibt es sie nicht.
+
 ## Audittrail
 
 - Jede neue Funktion, die etwas ändert, schreibt ein Ereignis in den Audittrail. Felder und Regeln stehen in `docs/audittrail.md`.

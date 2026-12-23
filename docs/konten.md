@@ -48,3 +48,7 @@ Geerbte Werte werden nicht kopiert. Ändert die Organisation etwas, wirkt es sof
 | Resilience-relevant | – | nur je Konto, Kontoadmin oder Globaler Admin |
 
 Sprache und Anrede kann jede Person im Profil selbst wählen.
+
+## Advanced Security und Federation
+
+Advanced Security ist ein Schalter je Konto. Federations stehen beim Konto, beantragen können sie nur Service Owner. Siehe `sicherheit.md`.

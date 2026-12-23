@@ -49,3 +49,16 @@ Vertretungen, auch für Kontoadmin und Konto-Designer, stehen in `fokus.md`.
 
 - **Resilience** hat eigene Rollen. Ohne sie sieht niemand Inhalte, auch kein Globaler Admin, siehe `resilience.md`.
 - **Change-Kalender** hat zwölf einzeln einstellbare Rechte, siehe `change-kalender.md`.
+
+## Rechte rund um Qualität und Zusammenarbeit
+
+| Was | Wer |
+| --- | --- |
+| Serviceziele, Versionen, Umfragen, Service Journeys, Verbesserungen | Service Owner und die für das Service Level zuständige Servicerolle |
+| Kennzahlenbibliothek | Globaler Admin |
+| Federation beantragen und genehmigen | Service Owner |
+| Advanced Security einschalten | Kontoadmin, Globaler Admin |
+| Status über die Statusleiste setzen, Tickets gruppieren | Zuständige Teams des Tickets |
+| Automatisierungen einstellen | Wer den Flow bearbeiten darf |
+| Fehlgeschlagene Automatisierung abschließen | Zuständige des Schritts |
+| Icon einer Organisation | Wer die Organisation bearbeiten darf |

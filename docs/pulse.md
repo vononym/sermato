@@ -7,3 +7,5 @@ Meldungen im Portal, direkt unter „Wie können wir dir helfen?“. Experten sc
 - **Kenntnisnahme:** Auf Wunsch muss jede Person bestätigen. Zugestellt, Angezeigt und Bestätigt sind getrennt, offene Bestätigungen stehen im Fokus. Sie ersetzen kein Learning Nugget.
 - Sichtbar wird eine Änderung erst mit „Änderungen veröffentlichen“.
 - Andere Module melden über `PUM.setze()`, zum Beispiel Wartungen aus dem Change-Kalender.
+
+Aus einer Verbesserung entsteht auf Wunsch der Entwurf eines Pulse für die Menschen, deren SLA sie betrifft. Veröffentlicht wird er wie jeder andere.

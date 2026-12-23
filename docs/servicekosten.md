@@ -69,3 +69,7 @@ Migrationen: Tabellen anlegen, Fragen einspielen, Auslöser gegen Änderungen an
 
 - **Phase 2:** automatische Übernahme unterstützender Services, Szenarien nebeneinander mit änderbaren Annahmen, eigene Fragenkataloge
 - **Phase 3:** ERP, Verträge, Anlagen, Plan-Ist-Vergleich, Verbrauchsdaten, Showback und Chargeback, geplante Prüfungen
+
+## Wirtschaftlichkeit
+
+Bei den Servicekosten steht, was Zeitverlust und Verbesserungen bedeuten könnten. Grundlage sind Messwerte und eingetragene Annahmen. Fehlt eine Angabe, bleibt das Ergebnis leer.

@@ -45,3 +45,7 @@ Regeln:
 
 - Benachrichtigungen, Abwesenheiten aus dem Kalender
 - Mehrere geplante Vertretungen je Rolle
+
+## Kanban
+
+Die Seite lässt sich zwischen Liste und Kanban umschalten, die Wahl merkt sich SerMaTo je Person. Spalten: Zu erledigen, In Arbeit, Wartet, Zuletzt erledigt. „Zuletzt erledigt“ füllt sich von selbst, dorthin ziehen geht nicht. Alle Bewegungen gehen auch über das Menü der Karte, ohne Ziehen. Die Spalte ist eine persönliche Ordnung und ändert nie den Status eines Tickets.

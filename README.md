@@ -31,6 +31,10 @@ Service Management Tool für Unternehmen: einfach, mit dem Service im Mittelpunk
 - **Kontaktkarte:** Tickets am Telefon aufnehmen, Beschwerden und Lob, siehe `docs/kontaktkarte.md`.
 - **Stammdaten und CMDB:** siehe `docs/stammdaten.md`.
 - **Texte und Anhänge:** offenes Format für Schnittstellen, siehe `docs/inhalte.md`.
+- **Servicequalität:** Nutzen, Leistungssicherheit, Nachhaltigkeit und Nutzungserlebnis an einem Ort, siehe `docs/servicequalitaet.md`.
+- **Automatisierung:** Flows lösen Webhooks aus und warten auf Antworten, siehe `docs/flows.md`.
+- **Sicherheit und Federation:** Tickets nur für beteiligte Teams, Zusammenarbeit zwischen Konten nach Genehmigung, siehe `docs/sicherheit.md`.
+- **Vorschau:** Jeder Name führt zum Datensatz, siehe `docs/vorschau.md`.
 - **Kosten verstehen:** Service Owner ermitteln, was ihre Services kosten, siehe `docs/servicekosten.md`.
 - **Hosting in Deutschland.**
 - **Design:** ausschließlich Google Material 3 mit M3 Expressive, siehe `CLAUDE.md`.

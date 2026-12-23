@@ -36,3 +36,5 @@ Daten: `wa` Artikel, `wart` Arten, `wl` Lücken, `wfb` Feedback, `ws` Suchen ohn
 
 - Übernahme von CIs aus anderen Systemen
 - Suche nach Bedeutung statt nach Wörtern, sie braucht einen Server
+
+Wird ein Hindernis aus dem Feedback mehrmals genannt, lässt sich daraus eine Wissenslücke anlegen.

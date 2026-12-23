@@ -70,3 +70,25 @@ Jeder Service hat einen Service Provider, siehe `organisationen.md`.
 ## Bezug zum Service
 
 Alles in SerMaTo hängt an einem Service, direkt oder nachvollziehbar abgeleitet: Tickets, Problems, Changes, Wissen, Learning Nuggets, CIs, Kosten, Risiken, Kontrollen, Maßnahmen, Verträge, Pläne, Tests, Audits, Konflikte. Die Serviceseite führt es zusammen: SLAs, Umgebungen, Angebote, CIs, Wissen, Geschäftsfunktion, Risiken, geplante Änderungen, Abhängigkeiten, offene Tickets und Kosten.
+
+## Typ der Vereinbarung
+
+Jedes SLA bekommt beim Anlegen genau einen Typ:
+
+| Typ | Englisch | Bedeutung |
+| --- | --- | --- |
+| Leistungsvereinbarung | Outbound SLA | Leistung gegenüber einem Kunden |
+| Bezugsvereinbarung | Inbound SLA | Leistungsbezug von einem externen Anbieter |
+| Unterstützungsvereinbarung | Supporting SLA | Leistungsbezug von einem internen Serviceanbieter |
+
+- Nur Leistungsvereinbarungen machen einen Service für Konsumenten sichtbar.
+- Bezugs- und Unterstützungsvereinbarungen decken Serviceumgebungen anderer Services ab und erscheinen als Abhängigkeit in `REM.kanten()`.
+- Ob ein Anbieter extern ist, kommt aus der Organisation des Service und wird geprüft.
+
+## Versionen, Ziele und Abdeckung
+
+Serviceziele stehen in den Versionen des Serviceangebots, die Abdeckung am SLA, siehe `servicequalitaet.md`.
+
+## Services aus der Liste
+
+`prototyp/services-it.js` enthält die Services aus der gelieferten Excel-Liste. „Drucken“ und „E-Mail“ gab es im Katalog schon, sie wurden nicht doppelt angelegt.

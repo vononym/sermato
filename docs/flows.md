@@ -26,7 +26,7 @@ Außer beim Kostenmodell kann ein Flow auch von Hand gestartet werden.
 
 ## Schritte
 
-- Art: Aufgabe oder Genehmigung. Zuständig: Bereich, Team Servicerolle des Service oder eine Person oder ein Team aus dem Formular.
+- Art: Aufgabe, Genehmigung oder Automatisierung. Zuständig: Bereich, Team Servicerolle des Service oder eine Person oder ein Team aus dem Formular.
 - „Beginnt nach“ kann mehrere Schritte nennen. Verweise zeigen nur nach oben, Kreise sind so ausgeschlossen.
 - Bedingungen beziehen sich auf Formularfelder, Personengruppe, Serviceumgebung oder CI-Art. Vertrauliche Felder stehen nicht zur Wahl.
 - Entfällt ein Schritt, wartet der nächste auf dessen Vorgänger.
@@ -46,7 +46,7 @@ Außer beim Kostenmodell kann ein Flow auch von Hand gestartet werden.
 ## Noch offen
 
 - Flows, die eine Änderung aufhalten, bis sie genehmigt ist
-- Fristen, Erinnerungen und Eskalation je Schritt, automatische Schritte
+- Fristen, Erinnerungen und Eskalation je Schritt für Aufgaben
 - FlowIQ für Vorgänge, zurzeit nur für Tickets
 
 ## Zuständige aus den Stammdaten
@@ -54,3 +54,26 @@ Außer beim Kostenmodell kann ein Flow auch von Hand gestartet werden.
 Ein Schritt kann an einen Skill-Pool gehen, eine Genehmigung an ein CAB. Bei Abstimmungen zählt SerMaTo die nötigen Stimmen, siehe `stammdaten.md`. Standard-Flows für Störung, Problem und Changes stehen in `aenderungen.md`, dort auch die BPMN-Ansicht.
 
 Zwei Prüfungen können den Schritt „In Umsetzung“ anhalten: fehlende Pflichtnachweise aus Resilience und blockierende Konflikte aus dem Change-Kalender.
+
+## Automatisierung
+
+Dritte Art von Schritt neben Aufgabe und Genehmigung. Logik in `prototyp/automat-logik.js`, Oberfläche in `prototyp/automat.js`.
+
+- **Auslösen:** Webhook mit Methode, https-Adresse, Kopfzeilen und Inhalt. Platzhalter wie `{{ticket.nummer}}`, `{{service.name}}`, `{{formular.…}}` und `{{ergebnis.…}}` werden passend maskiert eingesetzt. Vertrauliche Formularfelder stehen nicht zur Wahl.
+- **Antwort:** direkt auswerten, auf einen Rückruf an `{{rueckruf.adresse}}` warten oder regelmäßig nachfragen, bis ein Feld den erwarteten Wert hat.
+- **Ergebnisse:** Felder der Antwort lassen sich übernehmen (`Bestellnummer = order.id`), stehen am Schritt und in späteren Automatisierungen bereit.
+- **Wiederholen:** bei keiner Antwort, 408, 429 und 5xx, mit wachsender Pause. Andere Fehler wiederholt SerMaTo nicht. Der `Idempotency-Key` bleibt über alle Versuche gleich.
+- **Scheitert es,** landet der Schritt im Fokus der Zuständigen: noch einmal auslösen oder mit Notiz von Hand abschließen. Alternativ läuft der Flow ohne Ergebnis weiter.
+- Späte und doppelte Antworten ändern nichts.
+
+Sicherheit:
+
+- Nur https, keine internen Adressen, keine Platzhalter im Servernamen. Der Server muss das nach der Namensauflösung noch einmal prüfen.
+- Zugangsdaten nur als `{{geheim.NAME}}`. Den Wert kennt allein der Server. In Audittrail und Verlauf stehen nur Schritt, Servername und Ergebnis.
+- Rückrufadressen sind zufällig, gelten für einen Schritt und nur, solange er wartet.
+
+**Grenze des Prototyps:** Er sendet nichts. Er zeigt den fertigen Aufruf und arbeitet in DEV und QA mit Testantworten, die als Test gekennzeichnet sind. Im BPMN-Modell ist die Automatisierung ein `serviceTask`, das Warten ein `receiveTask`.
+
+## Andere Konten
+
+Aufgaben an andere Konten und deren Teams setzen eine aktive Federation voraus, siehe `sicherheit.md`.

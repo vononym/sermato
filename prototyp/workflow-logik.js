@@ -1,5 +1,5 @@
 /* Logik für Flows: Auswahl, Aufbau der Schritte aus Bedingungen und Abhängigkeiten, Prüfung. Keine Oberfläche, kein Speicher.
-   Schritt: {id, name, art: aufgabe|genehmigung, wer, nach:[ids], bed:{f, op, w}|null}. „nach“ zeigt nur auf Schritte weiter oben, so entstehen keine Kreise. */
+   Schritt: {id, name, art: aufgabe|genehmigung|automat, wer, nach:[ids], bed:{f, op, w}|null}. „nach“ zeigt nur auf Schritte weiter oben, so entstehen keine Kreise. */
 (function (root) {
   const leer = v => v === undefined || v === null || (Array.isArray(v) ? !v.length : String(v).trim() === ''), gleich = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
   const passt = (v, b) => { const ist = Array.isArray(v) ? v.some(x => gleich(x, b.w)) : !leer(v) && gleich(v, b.w); return b.op === 'gefuellt' ? !leer(v) : b.op === 'nicht' ? !ist : ist; };
@@ -9,7 +9,7 @@
     const vor = id => idx.has(id) ? [idx.get(id)] : (alle.get(id)?.nach || []).flatMap(vor);
     const dir = da.map(s => [...new Set(s.nach.flatMap(vor))]), ahnen = i => dir[i].flatMap(x => [x, ...ahnen(x)]);
     /* Wer ohnehin schon weiter oben in der Kette steht, wird nicht doppelt genannt */
-    return da.map((s, i) => { const v = dir[i].filter(x => !dir[i].some(y => y !== x && ahnen(y).includes(x))).sort((a, b) => a - b), [n, ...nx] = v.reverse(); return { t: s.name, ...(s.art === 'genehmigung' ? { g: 1 } : {}), ...aufloesen(s.wer), n: n ?? null, ...(nx.length ? { nx } : {}) }; });
+    return da.map((s, i) => { const v = dir[i].filter(x => !dir[i].some(y => y !== x && ahnen(y).includes(x))).sort((a, b) => a - b), [n, ...nx] = v.reverse(); return { t: s.name, ...(s.art === 'genehmigung' ? { g: 1 } : {}), ...(s.art === 'automat' ? { au: JSON.parse(JSON.stringify(s.au)) } : {}), ...aufloesen(s.wer), n: n ?? null, ...(nx.length ? { nx } : {}) }; });
   }
   const vorgaenger = p => [...(p.n === null || p.n === undefined ? [] : [p.n]), ...(p.nx || [])];
   const wartet = (teile, p) => p.ok ? null : vorgaenger(p).map(i => teile[i]).find(x => !x.ok) || null;

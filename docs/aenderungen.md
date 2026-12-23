@@ -17,3 +17,11 @@ ITIL (Version 5) legt kein festes Statusmodell fest. Die Status folgen den Aktiv
 ## BPMN
 
 Jeder Flow lässt sich als BPMN-2.0-Modell ansehen: eingerichtete Flows, Standard-Flow eines Service, Redaktions-Flow, laufende Tickets und Vorgänge. Speichern als PDF oder als BPMN-XML mit Diagramm. Modell, Anordnung und Ausgabe stehen in `bpmn-logik.js`.
+
+## Status über die Statusleiste setzen
+
+- Wer für das Ticket zuständig ist, klickt in der Statusleiste auf einen anderen Status. SerMaTo zeigt, welche Schritte das erledigt oder wieder öffnet, und verlangt eine Notiz, intern oder öffentlich.
+- Der Status bleibt immer der des Schritts, der dran ist. Es gibt keinen zweiten Status daneben.
+- **Vorwärts** werden die Schritte davor erledigt, bei „Geschlossen“ alle. **Zurück** werden der Schritt und alle danach geöffnet.
+- Genehmigungen lassen sich so nie erledigen und beim Zurückgehen nie entwerten. Auch laufende Automatisierungen, Sperren aus Resilience und Change-Kalender sowie Schritte anderer Konten halten den Wechsel auf. SerMaTo nennt den Grund.
+- Im Audittrail stehen die einzelnen Schritte und „Status geändert“ mit altem und neuem Wert.

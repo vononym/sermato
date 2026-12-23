@@ -56,3 +56,7 @@ Das Dashboard rechnet mit einer erzeugten Beispielhistorie und den Eingaben im P
 ## Weitere Ereignisse
 
 Learning Nuggets, Wissenslücken, Pulse, Anhänge, Produkte, Stammdaten, Zuordnung von Personen zu Organisationen, Problems und Changes, Resilience (`rz…`), Change-Kalender (`kf…`, `kz…`, `kaus…`). Ereignisse aus Resilience sieht im Audittrail nur, wer dort eine Rolle hat. `kfende` trägt in `kd` die Zahlen für FlowIQ: geplante und tatsächliche Dauer, Unterbrechung, Ergebnis, parallele Changes, Sperrzeit, Genehmigung.
+
+## Ereignisse seit der Servicequalität
+
+Status geändert, Ticket gruppiert und aus der Gruppe gelöst, Automatisierung ausgelöst, beantwortet, fehlgeschlagen und von Hand abgeschlossen, Icon einer Organisation, Profilbild und LinkedIn-Profil geändert, dazu die Ereignisse zu Kennzahlen, Angebotsversionen, SLAs, Umfragen, Verbesserungen, Serviceüberprüfungen, Advanced Security und Federation. Inhalte von Aufrufen, Antworten, Freitexten und internen Nachrichten stehen nie darin.
