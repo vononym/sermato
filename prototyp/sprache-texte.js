@@ -5775,6 +5775,7 @@ self.SprachTexte = {
     "Wie oft jemand zum selben Anliegen nachfragen musste.": ["How often someone had to ask again about the same issue.", "Nombre de fois où quelqu'un a dû redemander pour la même question."],
     "Wie oft?": ["How often?", "À quelle fréquence ?"],
     "Wie Organisation": ["Same as organisation", "Comme l’organisation"],
+    "Wie Organisation (Apple Liquid Glass)": ["Same as organisation (Apple Liquid Glass)", "Comme l’organisation (Apple Liquid Glass)"],
     "Wie Organisation (Material 3)": ["Same as organisation (Material 3)", "Comme l’organisation (Material 3)"],
     "Wie Organisation (Microsoft Fluent 2)": ["Same as organisation (Microsoft Fluent 2)", "Comme l’organisation (Microsoft Fluent 2)"],
     "Wie Organisation ({})": ["Same as organisation ({})", "Comme l’organisation ({})"],

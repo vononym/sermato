@@ -11,7 +11,7 @@
 | Organisationen (Service Provider) | sichtbar für alle | nur im eigenen Konto |
 | Sprache, Zeitzone, Währung | Vorgabe | erbt oder eigener Wert, je Feld |
 | Vertretung durch Personen, durch Teams | nur hier | nein |
-| Designsystem (Material 3 oder Fluent 2), siehe `designsysteme.md` | Vorgabe | erbt oder eigenes |
+| Designsystem (Material 3, Fluent 2 oder Liquid Glass), siehe `designsysteme.md` | Vorgabe | erbt oder eigenes |
 | Farben im Arbeitsbereich | Vorgabe | erbt oder eigene |
 | Portal-Design | Vorgabe | erbt oder eigenes, im Ganzen |
 | Redaktions-Flow | Vorgabe | erbt oder eigener |

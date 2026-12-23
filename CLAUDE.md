@@ -1,8 +1,8 @@
 # Regeln für SerMaTo
 
-## Design: Google Material 3 mit M3 Expressive, je Konto wahlweise Microsoft Fluent 2
+## Design: Google Material 3 mit M3 Expressive, je Konto wahlweise Microsoft Fluent 2 oder Apple Liquid Glass
 
-- Jedes Konto wählt zwischen Material 3 (Standard) und Fluent 2, Regeln stehen in `docs/designsysteme.md`. Komponenten entstehen für Material 3, Abweichungen für Fluent stehen nur in `FLUENT` in `prototyp/designsystem.js`. Neue Icons bekommen gleich einen Eintrag in `prototyp/fluent-icons.js`. Neue Ansichten in beiden prüfen.
+- Jedes Konto wählt zwischen Material 3 (Standard), Fluent 2 und Liquid Glass, Regeln stehen in `docs/designsysteme.md`. Komponenten entstehen für Material 3, Abweichungen stehen nur in `FLUENT` und `GLAS` in `prototyp/designsystem.js`. Neue Icons bekommen gleich einen Eintrag in `prototyp/fluent-icons.js`. Neue Ansichten in allen drei prüfen. Glas nur für Navigation und Bedienung, nie für Inhalte.
 - Die folgenden Punkte beschreiben Material 3. Maßgeblich ist https://m3.material.io. Keine weiteren Designsysteme oder UI-Bibliotheken mit eigenem Stil (z. B. Bootstrap, Tailwind-Themes, shadcn).
 - Nur Komponenten, die Material 3 kennt. Fehlt etwas, wird es aus Material-3-Komponenten zusammengesetzt.
 - Farben nur über Farbrollen (`--md-sys-color-*`), erzeugt mit Googles `material-color-utilities` aus drei Ausgangsfarben (Primär, Sekundär, Tertiär) des Konto-Designs, siehe `docs/konten.md`. Keine freien Farbwerte in Komponenten.
