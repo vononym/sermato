@@ -115,7 +115,7 @@
 
 - Regeln stehen in `docs/lernen.md`, `docs/pulse.md`, `docs/stammdaten.md`, `docs/kontaktkarte.md` und `docs/inhalte.md`.
 - Richtige Antworten kennt nur der Dienst in `lern-logik.js`. Meldungen aus Modulen laufen über `PUM.setze()`.
-- Bestellbare Produkte laufen immer über Service, SLA und Anfragevorlage, Regeln in `docs/stammdaten.md`, Logik in `prototyp/produkte-logik.js`.
+- Bestellbare Produkte laufen immer über Service, SLA und Anfragevorlage und erscheinen erst nach Auswahl des Services, Regeln in `docs/stammdaten.md`, Logik in `prototyp/produkte-logik.js`.
 - Jede Person gehört zu genau einer Organisation (`ORM.orgVon`), daraus folgen keine Rechte.
 - Neue Objektarten bekommen Anhänge über `O` in `anhang.js`. Attribute `data-…` je Modul eindeutig benennen, alle Module hören auf dieselben Eingaben.
 
