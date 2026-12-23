@@ -16,6 +16,12 @@ Organisationen, Personen, Standorte, Gebäude, Skill-Pools und CABs, einmal gepf
 - **Redundanz:** CIs mit demselben Verbundnamen springen füreinander ein, wahlweise als Primär- und Ausfallsystem.
 - **Abhängigkeiten:** benötigte CIs am CI, benötigte Services am Service. Kalender und Resilience folgen diesen Angaben.
 
+## Bild am Produkt
+
+- Jedes Produkt kann ein Bild haben (`bild`, ID im Dateispeicher), hochgeladen unter „Produkt bearbeiten“. Ohne Bild steht das Symbol der Produktart als Platzhalter.
+- Es erscheint beim Service, auf der Produktseite, in Suche, Kontaktkarte, Bestellung, CMDB und Vorschau, immer über `PRM.bild(p)`.
+- Gespeichert wird es erst mit dem Produkt, mit Ereignis im Audittrail.
+
 ## Bestellbare Produkte
 
 Logik in `prototyp/produkte-logik.js`, Oberfläche in `prototyp/produkte.js`.
