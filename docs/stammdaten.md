@@ -15,3 +15,17 @@ Organisationen, Personen, Standorte, Gebäude, Skill-Pools und CABs, einmal gepf
 - Am Produkt hängen zwei Formulare: zusätzliche Fragen im Ticket und Angaben am CI selbst.
 - **Redundanz:** CIs mit demselben Verbundnamen springen füreinander ein, wahlweise als Primär- und Ausfallsystem.
 - **Abhängigkeiten:** benötigte CIs am CI, benötigte Services am Service. Kalender und Resilience folgen diesen Angaben.
+
+## Bestellbare Produkte
+
+Logik in `prototyp/produkte-logik.js`, Oberfläche in `prototyp/produkte.js`.
+
+- Ein Produkt wird mit **Bestellung einrichten** als bestellbar markiert (`best`). Dazu gehört mindestens ein Service mit einer Anfragevorlage (`bsvc`), auf Wunsch ein Preis je Stück und eine Höchstmenge.
+- **Der Service bleibt der Weg.** Bestellen kann, wer ein SLA zu einem dieser Services hat. Aus dem SLA kommt die zugesagte Lieferzeit, aus der Anfragevorlage kommen Fragen, Team und Flow.
+- **Wo es erscheint:** im Portal unter Services, Reiter Produkte, beim Service und in der Suche, im Servicekatalog der Experten, auf der Serviceseite und in der Kontaktkarte, dort auch für andere Personen.
+- Aus der Bestellung wird eine Serviceanfrage. Produkt, Menge und Preis stehen dort als fester Stand (`r.prod`). Spätere Änderungen am Produkt ändern keine Bestellung.
+- Schritte in Flows können vom bestellten Produkt abhängen, zum Beispiel eine Genehmigung nur für Notebooks. Automatisierungen kennen `{{produkt.name}}` und `{{produkt.menge}}`.
+- Ein fehlender Preis bleibt leer und wird nie als 0 gezeigt. Preise stehen in der Währung des Kontos.
+- **Rechte:** Einrichten kann, wer den jeweiligen Service bearbeiten darf. Services, die jemand nicht bearbeiten darf, bleiben unverändert.
+- **Audittrail:** „Produkt bestellt“ und „Bestellung eines Produkts eingerichtet“ mit altem und neuem Stand.
+- **Noch offen:** mehrere Produkte in einer Bestellung, Lagerbestand und das Zuordnen des gelieferten CI.
