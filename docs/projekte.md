@@ -25,6 +25,22 @@ Jedes Projekt gehört zu genau einer **Organisation** (`stammdaten.md`), mindest
 
 Zurückziehen geht nur, solange die Abrechnung noch nicht abgerufen oder übergeben ist.
 
+## Dashboard
+
+Unter „Zeiten“, „Dashboard“: ein Monat, nach Kunde (Organisation) und Projekt, Vorgabe ist der laufende.
+
+| Wert | Bedeutung |
+| --- | --- |
+| Abgerechnet | Summe der erstellten Abrechnungen für diesen Monat |
+| Bereit | freigegeben, noch nicht abgerechnet |
+| Wartet auf Freigabe | käme dazu, wenn alle gebuchten Zeiten freigegeben würden |
+| Wert des Monats | alle drei zusammen |
+
+- Beim Retainer zählt der Monatspreis plus Mehrstunden, beim Budget die Rate des Monats, nicht die gebuchte Zeit.
+- Offenes aus früheren Monaten steht als Hinweis darunter, höchstens drei Jahre zurück.
+- Verschiedene Währungen werden nie zusammengezählt.
+- Sichtbar nur für Projektleitung und Admins, und nur für deren Projekte.
+
 ## Rechte
 
 | Wer | Darf |
